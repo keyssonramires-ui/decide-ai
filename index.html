@@ -108,7 +108,7 @@ function back(){if(typeof location!=='undefined'&&location.search)history.replac
 const matches=()=>browse()
 
 let remaining=[]
-function revealChoice(count,again){
+function revealChoice(count,again,hint){
  if(typeof window.matchMedia!=='function'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const panel=$('hunt')
  panel.className=''
@@ -118,7 +118,7 @@ function revealChoice(count,again){
  const found=setTimeout(()=>{
   panel.className='found';
   $('huntTitle').textContent='Deu match!'
-  $('huntHint').textContent=cuis[item().c]+' · '+item().area
+  $('huntHint').textContent=hint||cuis[item().c]+' · '+item().area
  },delay)
  function finish(){
   clearTimeout(found);clearTimeout(end)
@@ -188,15 +188,69 @@ function invitation(r){
 }
 const mealDraw=['M3 6h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 8h2a3 3 0 0 1 0 6h-2M7 2v1m5-1v1M3 22h15',icons.food,'M3 10a9 7 0 0 1 18 0ZM3 14h18M3 18h18q0 4-9 4t-9-4Z','M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM18 2v7m-3-3h6'].map(d=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>')
 
+const placesEndpoint='https://script.google.com/macros/s/AKfycbzZssUdNR9KLqFgvIReTTE7sVkYCVHQYJ9RIgZNpgIDV8yRcddkI3EIIOdxljE2XGRl/exec'
+let liveRows=[], liveNext='', liveBusy=false, liveMessage='',liveTerm='',liveArea='',liveIndex=-1,liveSeen=[]
+const gAttribution=p=>(p.attributions||[]).map(x=>x.providerUri?.startsWith('https://')?link(x.providerUri,esc(x.provider||'Fonte')):esc(x.provider||'')).join('')
+const legalPlaces='<small>Resultados do Google Maps · <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener">Termos</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacidade</a></small>'
+function googlePane(){
+ return head('Busca em Manaus')+'<h1>Além do guia</h1><p>Busque restaurantes no Google Maps por nome, bairro ou cozinha.</p><label>Bairro ou região<input id="gArea" maxlength="50" placeholder="Manaus inteira" value="'+esc(liveArea)+'"></label><label>Nome ou cozinha<input id="gKind" maxlength="32" placeholder="Ex.: sushi ou Aladdin Lanches" value="'+esc(liveTerm)+'"></label><div id="gResults" class="stack">'+googleResults()+'</div>'+legalPlaces+'<small>Ao pesquisar, os filtros passam pelo nosso serviço e são enviados ao Google. As buscas não usam sua localização. Favoritos e avaliações do guia ficam neste navegador.</small>'
+}
+function googleResults(){
+ if(liveBusy)return '<p role="status" class="box">Buscando restaurantes em Manaus…</p>'
+ return primary('Buscar no Google Maps','googleSearch')+(liveMessage?'<p role="status">'+esc(liveMessage)+'</p>':'')+(liveRows.length?'<div class="row"><strong>'+liveRows.length+' resultados</strong><strong style="font:500 15px Arial;color:#454545">Google Maps</strong></div>'+b('Decide aí entre esses lugares','googlePick','secondary')+liveRows.map((r,i)=>b('<span><b>'+esc(r.name)+'</b><br><small>'+esc(r.address)+'</small></span>›','googleOpen:'+i,'row line left')+gAttribution(r)).join('')+(liveNext?b('Carregar mais resultados','googleMore','secondary'):''):'')
+}
+function googleRefresh(){if(page==='google'&&$('gResults'))$('gResults').innerHTML=googleResults()}
+async function googleSearch(more=false){
+ if(liveBusy||more&&!liveNext)return
+ const url=new URL(placesEndpoint)
+ if(more)url.searchParams.set('next',liveNext)
+ else{
+  const area=$('gArea').value.trim(),kind=$('gKind').value.trim()
+  if(!/^[A-Za-zÀ-ÿ0-9 .'-]{0,50}$/.test(area)||!/^[A-Za-zÀ-ÿ .'-]{0,32}$/.test(kind))return msg('Use letras, espaços e hífens nos filtros')
+  if(liveRows.length&&area===liveArea&&kind===liveTerm)return msg('Esta busca já está na tela')
+  liveRows=[];liveNext='';liveSeen=[];liveTerm=kind;liveArea=area
+  url.searchParams.set('area',area);url.searchParams.set('kind',kind)
+ }
+ liveBusy=true;liveMessage='';googleRefresh()
+ try{
+  const response=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})
+  const data=await response.json()
+  if(data.error==='LIMIT'){liveMessage='Limite diário atingido. O guia de Manaus continua disponível.';return}
+  if(data.error==='EXPIRED'){liveNext='';liveMessage='Página expirada. Faça uma nova busca com filtros mais específicos.';return}
+  if(!response.ok||!Array.isArray(data.places))throw Error()
+  for(const p of data.places){
+   if(!p.id||!p.displayName?.text||liveRows.some(x=>x.pid===p.id))continue
+   liveRows.push({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]})
+  }
+  liveNext=data.next||''
+  if(!liveRows.length)liveMessage='Nenhum resultado. Tente outro bairro ou estilo.'
+ }catch{liveMessage='Não foi possível consultar o Google agora. Tente novamente ou volte ao guia.'}
+ finally{liveBusy=false;googleRefresh()}
+}
+function googlePick(again){
+ let choices=liveRows.map((_,j)=>j).filter(j=>!liveSeen.includes(j))
+ if(!choices.length){liveSeen=[];choices=liveRows.map((_,j)=>j).filter(j=>!again||j!==liveIndex)}
+ if(!choices.length)return msg('Não há outra sugestão nesta lista.')
+ liveIndex=choices[Math.floor(Math.random()*choices.length)];liveSeen.push(liveIndex)
+ if(again)render();else go('googleSpot')
+ revealChoice(choices.length,again,'Manaus · Google Maps')
+}
+function googleSpot(){
+ const p=liveRows[liveIndex],mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address)+'&query_place_id='+encodeURIComponent(p.pid)
+ return head('Sugestão em Manaus')+'<div class="hero">'+ico('pin')+link(mapsUrl,'Ver fotos e avaliações ↗')+'</div><span style="font:500 15px Arial;color:#454545">Google Maps</span><h1>'+esc(p.name)+'</h1><p>'+esc(p.address)+'</p>'+gAttribution(p)+'<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(p.address)+'&amp;destination_place_id='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener">Como chegar</a>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+p.name+'? '+mapsUrl),'Convidar pelo WhatsApp ↗')+(liveRows.length>1?b('Ver outra opção','googleAgain','secondary'):'')+legalPlaces
+}
+
 function render(){
 app.classList.remove?.('reveal')
 const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none'),'fav:'+current,'','Salvar ou editar lista'),n=Object.keys(S.reviews).length
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Descubra restaurantes em Manaus.</p><div class="grow"></div>'+primary('Explorar restaurantes','tab:explore')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · 41 estabelecimentos reais</div>';return
-case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header><h2>Qual é a ocasião?</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+primary('Decide aí','pick')+b('Ver lista de Manaus','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
-case 'directory':tab='explore';html=head('Manaus')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Descubra restaurantes em Manaus.</p><div class="grow"></div>'+primary('Explorar restaurantes','tab:explore')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · guia local e pesquisa no Google Maps</div>';return
+case 'google':tab='explore';html=googlePane();break
+case 'googleSpot':tab='explore';html=googleSpot();break
+case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header><h2>Qual é a ocasião?</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+primary('Decide aí','pick')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os 41 do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
+case 'directory':tab='explore';html=head('Guia de Manaus')+b('Buscar no Google Maps','launchGoogle','secondary')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
 case 'passport':{const seen=visited();html=head('Passaporte de Manaus')+'<h1>'+seen.size+' bairros explorados</h1><p>Avalie um lugar depois da visita para ganhar o selo do bairro. Cada bairro vale um selo.</p><div class="stamps">'+[...new Set(db.map(x=>x.area))].sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||a.localeCompare(b,'pt-BR')).map(area=>'<div class="stamp '+(seen.has(area)?'earned':'')+'"><span class="coin">'+ico(seen.has(area)?'rank':'pin')+'</span><b>'+esc(area)+'</b>'+(seen.has(area)?'Conquistado':'A descobrir')+'</div>').join('')+'</div>'+primary('Descobrir outro bairro','newArea');break}
 case 'result':case 'detail':{let full=page==='detail';tab='explore'
 let personal=S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' de 5':S.prefs.includes(r.c)?'Uma das suas cozinhas favoritas':visited().has(r.area)?'Volte a '+esc(r.area):'Descubra '+esc(r.area)
@@ -209,7 +263,7 @@ case 'privacy':html=head('Privacidade')+'<h1>Você escolhe o que compartilhar</h
 case 'rank':{tab='rank';html='<h1>Meu progresso</h1>'+seg(['Este mês','Geral'],period,'period')+'<div class="box"><span class="score">'+counts()*10+' pontos</span><p>'+counts()+' avaliações</p></div>'+row('Minhas avaliações','go:reviews')+row('Conquistas','go:awards')+primary('Como ganhar pontos','points');break}
 case 'awards':{const areas=new Set(Object.keys(S.reviews).map(id=>db[id].area)).size;html=head('Conquistas')+'<div class="box score">'+([1,5,25,41].filter(v=>v<=n).length+Number(areas>=3))+' de 5 medalhas</div>'+[['🏅 Estreia',1],['📍 Explorador',5],['🧭 Viajante',3],['⭐ Especialista',25],['👨‍🍳 Mestre gastronômico',41]].map(([name,target],i)=>{let value=i===2?areas:n;return '<div class="stack line"><b>'+name+'</b><progress style="width:100%;accent-color:#c92539" value="'+Math.min(target,value)+'" max="'+target+'"></progress><small>'+(value>=target?'Conquistada':value+' de '+target+(i===2?' bairros':' restaurantes avaliados'))+'</small></div>'}).join('');break}
 }
-app.innerHTML=html+'<div class="grow"></div><div class="badge">'+(session?'Manaus · dados salvos neste navegador':'Dados apenas nesta sessão')+'</div>'+nav(tab);if(page==='result'||page==='detail')photos(r)}
+app.innerHTML=html+'<div class="grow"></div><div class="badge">'+(session?'Manaus · perfil salvo neste navegador':'Dados apenas nesta sessão')+'</div>'+nav(tab);if(page==='result'||page==='detail')photos(r)}
 let draft=[]
 function stars(){return [1,2,3,4,5].map(i=>b(ico('rate',i<=note?'#c92539':'#937887',i<=note?'#e53243':'none'),'note:'+i,'',i+' de 5')).join('')+'<b>'+note+'/5</b>'}
 function toggle(arr,i){return arr.includes(i)?arr.filter(v=>v!==i):[...arr,i]}
@@ -226,6 +280,12 @@ case 'back':back();return
 case 'meal':case 'price':case 'dist':case 'list':S[a]=i;break
 case 'city':return go('directory')
 case 'reset':S.area=S.kind=query='';break
+case 'launchGoogle':if(!liveRows.length){liveArea=S.area;liveTerm=S.kind||query}return go('google')
+case 'googleSearch':return googleSearch()
+case 'googleMore':return googleSearch(true)
+case 'googleOpen':liveIndex=i;liveSeen=[i];return go('googleSpot')
+case 'googlePick':return googlePick(false)
+case 'googleAgain':return googlePick(true)
 case 'pick':query='';return choose(matches())
 case 'again':return choose(pool,true)
 case 'pickSaved':return filtered().length?choose(filtered()):go('explore',true)
@@ -261,3 +321,4 @@ save();render()})
 const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
 if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
 </script></html>
+
