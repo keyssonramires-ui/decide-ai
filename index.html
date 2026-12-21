@@ -1,0 +1,263 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8f5"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f1e9e8;color:#30112f;font:500 15px/1.45 system-ui,sans-serif}main{max-width:480px;margin:auto;background:#fff8f5;min-height:100dvh;box-shadow:0 0 65px #30112f12;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 23px max(18px,env(safe-area-inset-bottom));gap:21px}h1,h2,p{margin:0}h1{font-size:30px;line-height:1.14;letter-spacing:-1.2px;font-weight:800}h2{font-size:19px;letter-spacing:-.6px}small,.muted{font-size:13px;color:#775569}button,input,textarea,select{color:inherit;font:inherit;border:0;background:none;min-height:44px;border-radius:14px}button{cursor:pointer;font-weight:650;padding:6px;transition:transform .13s}button:active{transform:translateY(3px)}button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #a41d50}input,textarea,select{max-width:100%;min-width:0;background:white;border:1px solid #e6d8dc;padding:11px;width:100%}input[type=checkbox]{width:24px;accent-color:#c92539}textarea{height:108px}.row,header,nav,.seg,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{min-width:0}header{font-size:18px;font-weight:800}header button{font-size:14px}svg{width:23px;height:23px;vertical-align:middle;flex:none}.logo{justify-content:center;font-size:23px;font-weight:800;letter-spacing:-1.3px}.logo svg{width:37px;height:37px;filter:drop-shadow(0 3px 3px #77122026)}em,.on{color:#c92539;font-style:normal}.big{flex-direction:column;font-size:46px;letter-spacing:-3px}.big svg{width:142px;height:142px}.grow{flex:1}.center{text-align:center}.stack{display:grid;gap:13px}.primary{background:linear-gradient(#ed344a,#c92539 60%,#bb152f);box-shadow:inset 0 2px 2px #ffffff65,0 4px #99152a,0 8px 12px #aa172333;color:white;min-height:52px;width:100%;font-weight:800;font-size:17px;margin:4px 0}.primary:active{box-shadow:0 1px #99152a}.seg{background:#f4ecec;border-radius:15px;gap:0}.seg button,nav button{flex:1;font-size:13px;padding:4px}.on,.pill.on{background:#ffdfE1;color:#a81230;font-weight:800}.pill{border:1px solid #e5d4da;padding:9px 14px;border-radius:25px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.grid button{padding:0;font-size:13px}.tile{display:grid;place-items:center;aspect-ratio:1;max-width:82px;margin:0 auto 6px;border:1px solid #ebdadd;border-radius:50%;font-size:clamp(27px,9vw,42px)}.tile.on{border-color:#ff414c}.grid .on{background:none;color:#ba1830}.grid .on .tile{background:#ffdfE1}.line{border-bottom:1px solid #eddde0;padding:12px 0}.box{background:#ffe8e7;padding:18px;border-radius:21px}.wrap{display:flex;gap:8px;flex-wrap:wrap}nav{border-top:1px solid #efdcdf;padding-top:10px}nav .on{background:none;color:#c92539}nav small{display:block;color:inherit;font-size:11px}nav svg{width:25px;height:25px}.badge{color:#93536a;font-size:11px;text-align:center}.hero{height:clamp(125px,24vh,230px);display:grid;place-content:center;justify-items:center;gap:9px;background:radial-gradient(#fff,#ffdfE1);border-radius:26px}.hero svg{width:72px;height:72px;color:#c92539}.map{width:100%;height:clamp(175px,34vh,340px)}.left{text-align:left;flex:1}.score{font-size:27px;font-weight:800}.stars button{flex:1;padding:0}.stars svg{width:38px;height:46px}dialog{border:0;border-radius:24px;padding:25px;color:inherit;width:min(90%,395px);background:#fff8f5}dialog::backdrop{background:#30112f55}#toast{position:fixed;bottom:90px;background:#30112f;color:white;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:20px;z-index:5;width:max-content;max-width:94vw}#toast:empty{display:none}#toast button{color:pink}button strong{font-size:16px}.list{display:grid;gap:2px}.list .row{gap:6px}.choice{font-size:14px}a{color:#ad1534} @media(max-width:365px){main{padding:18px 14px;gap:16px}.seg button{font-size:12px}.logo{font-size:19px}}@media(prefers-reduced-motion:reduce){*{transition:none}}
+
+#hunt{inset:0;margin:auto;padding:0;width:min(100%,480px);height:100dvh;max-width:none;max-height:none;border-radius:0;background:linear-gradient(165deg,#fffaf7 10%,#ffebe8 63%,#fff9f7)}
+#hunt::backdrop{background:#f1e9e8}
+#hunt[open]{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding:max(24px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));gap:12px}
+#hunt .logo{justify-content:center}
+#hunt button{color:#693b56;padding:10px 22px;background:#ffffffad;border:1px solid #edd9dd;border-radius:30px;font-size:14px}
+.scanner{position:relative;width:min(79vw,39dvh,330px);aspect-ratio:1;margin:0 auto 4vh;border-radius:50%;background:#fff8f5;box-shadow:0 0 0 7px #ffffff99,0 18px 45px #93233919;isolation:isolate}
+.scanner .map{height:100%;width:100%;object-fit:cover;border-radius:50%}
+.scanner:before,.scanner:after,.sweep{content:"";position:absolute;inset:0;border-radius:50%;z-index:1}
+.scanner:before{background:repeating-radial-gradient(circle,transparent 0 calc(11cqw - 1px),#b337591f 11cqw calc(11cqw + 1px));border:1px solid #bd405328}
+.scanner{container-type:inline-size}
+.sweep{background:conic-gradient(from 0deg,transparent 69%,#ff485431 95%,#ef304d80 99.8%,transparent);animation:turn 1.45s linear infinite}
+.scanner:after{inset:39%;background:#fff;box-shadow:0 0 0 8px #ff515323,0 8px 15px #42152825}
+.scanner>svg:last-child{position:absolute;width:15%;height:15%;top:42.5%;left:42.5%;color:#ce2641;z-index:2}
+.scanner .map g[transform]{animation:ping 1.3s ease-in-out infinite alternate}
+.scanner .map g:nth-child(even){animation-delay:-.8s}
+#hunt h1{font-size:clamp(23px,6vw,28px);margin:10px 0}
+#hunt p{font-size:14px;color:#77485e}
+.kicker{display:block;color:#b01b39;letter-spacing:1.8px;font-weight:800;font-size:11px;text-transform:uppercase}
+#hunt.found .scanner{animation:pop .42s ease-out both}
+#hunt.found .sweep{opacity:0}
+#hunt.found .scanner:after{box-shadow:0 0 0 12px #ff515331,0 0 0 25px #ff515314}
+main.reveal>h1,main.reveal>.hero,.hero img{animation:rise .45s both}
+main.reveal>h1{animation-delay:.08s}
+main:has(#photos){gap:14px}
+#photos img{display:block;width:100%;height:clamp(185px,31dvh,290px);object-fit:cover;border-radius:23px;box-shadow:0 10px 24px #4a102112;margin-bottom:8px}
+#photos:has(img){font-size:12px;text-align:center}
+#photos a{margin:0 5px}
+button.primary:active{box-shadow:0 1px #99152a;transform:translateY(3px) scale(.985)}
+.grid button.on,header button svg[fill="#c92539"]{animation:pop .32s ease-out}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes ping{from{opacity:.38}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+main{min-height:100svh}input,select,textarea{font-size:16px}body{background:#fff8f5;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}nav{padding-bottom:12px}</style><style>
+body{background:radial-gradient(ellipse at top,#fff3ec,#eadce4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}main{gap:16px}#hunt{font-family:inherit}
+.postcard{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(125deg,#431837,#250e2a);color:white;box-shadow:0 12px 23px -16px #340b32}
+.postcard svg.scene{display:block;width:100%;height:auto;max-height:31vh;min-height:145px}
+.postcard a{position:absolute;bottom:12px;right:12px;padding:10px 13px;border-radius:24px;background:white;color:#391233;font-size:12px;font-weight:800;text-decoration:none}
+.postcard small{position:absolute;left:15px;bottom:15px;color:#ffdedc;font-size:10px}
+.postcard .ticket{position:absolute;left:15px;top:14px;letter-spacing:.7px;font-weight:800;font-size:10px;text-transform:uppercase;background:#ffffff21;padding:7px 11px;border-radius:16px}
+.taste{font-size:15px;line-height:1.55;color:#68465d}
+.spot h1{font-size:clamp(24px,6vw,31px);margin:5px 0 8px}
+.spot .kicker{letter-spacing:1.2px}
+.location{display:flex;gap:8px;align-items:center;text-align:left;font-size:13px;color:#623853;padding:0}
+.location svg{width:19px;color:#c52b44}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button,.secondary{background:#fff;border:1px solid #eadbe1;box-shadow:0 3px #eedfe1;font-size:14px;border-radius:16px;min-height:46px}
+.duo svg,.secondary svg{width:18px;margin-right:5px;color:#bc2645}
+.pass{width:100%;padding:15px 16px;display:flex;align-items:center;gap:13px;background:#421835;color:#fff;text-align:left;border-radius:20px;box-shadow:0 4px #290e26}
+.pass strong{display:block;font-size:15px}.pass small{color:#ffd3cb;display:block;margin-top:3px;font-size:12px;font-weight:500}
+.coin{border:2px dashed #ff928d;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex:none;background:#ffffff0f;color:#ffb6a8;transform:rotate(-12deg)}
+.pass span:nth-child(2){flex:1}.pass progress{width:100%;height:7px;border:0;border-radius:5px;display:block;margin-top:10px;accent-color:#ff7169;overflow:hidden}
+progress::-webkit-progress-bar{background:#ffffff30}progress::-webkit-progress-value{background:#ff7369}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stamp{padding:11px 4px;display:grid;text-align:center;justify-items:center;align-content:start;gap:7px;border-radius:17px;background:#fff;color:#6d5360;font-size:11px}.stamp .coin{color:#907480;border-color:#dbcbd3}.stamp.earned{background:#ffe4df;color:#81203b}.earned .coin{background:#dd334b;color:white;border-color:#ffdcd8;box-shadow:0 0 0 3px #dd334b}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}.burst i{position:absolute;top:45%;left:50%;width:8px;height:13px;border-radius:3px;animation:scatter .95s ease-out forwards}
+@keyframes scatter{to{transform:translate(var(--dx),var(--dy)) rotate(390deg);opacity:0}}
+@keyframes dish{from{transform:translateY(12px) rotate(-8deg) scale(.8);opacity:.2}}
+.scene .dish{animation:dish .55s both;transform-origin:center}
+.grid .tile svg{width:29px;height:29px}.tile{background:white}.grid .on .tile{box-shadow:0 4px #ffb9b0;border-color:#ff9086}
+[data-a="pick"]{position:relative;overflow:hidden}[data-a="pick"]:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#fff4 50%,transparent 64%);animation:shine 1.25s both;pointer-events:none}
+@keyframes shine{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+main:has(.postcard){gap:12px}main:has(.postcard) header{font-size:14px}
+#toast{z-index:1010}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+</style>
+<main id="app"></main><dialog id="hunt" aria-label="Escolhendo restaurante"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),key='decideai.manaus.2'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icons={explore:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M16 8l-3 6-6 3 3-6Z',saved:'M12 21C-8 8 6-2 12 6c6-8 20 2 0 15Z',rank:'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6m-5 0h10',profile:'M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 22a9 8 0 0 1 18 0Z',pin:'M12 21C-12-3 36-3 12 21ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',back:'M15 4l-8 8 8 8',food:'M2 17h20M4 14a8 8 0 0 1 16 0ZM12 6V3M7 20q5 4 10 0',rate:'M12 17C-9-3 33-3 12 17ZM5 20Q12 25 19 20'}
+const ico=(k,c='currentColor',fill='none')=>'<svg viewBox="0 0 24 24" fill="'+fill+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+const logo=(big=false)=>'<div class="logo '+(big?'big':'')+'"><svg viewBox="0 0 100 100"><defs><linearGradient id="r" x2="0" y2="1"><stop stop-color="#ff535a"/><stop offset="1" stop-color="#c92539"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#r)"/><path fill="white" d="M13 62A37 37 0 0 1 87 62Z"/><circle cx="50" cy="23" r="6" fill="white"/><path fill="#ee3445" d="M50 57C10 20 90 20 50 57"/><circle cx="50" cy="41" r="5" fill="white"/><path d="M30 72Q50 93 70 72" fill="none" stroke="white" stroke-linecap="round" stroke-width="8"/></svg><span>decide <em>aí</em></span></div>'
+const map='<svg class="map" viewBox="0 0 340 300"><defs><radialGradient id="bg"><stop stop-color="#ffd8de"/><stop offset="1" stop-color="#fff8f5"/></radialGradient></defs><circle cx="170" cy="150" r="150" fill="url(#bg)"/><g stroke="#fff" fill="none" stroke-width="7"><path d="M40 80L280 240M30 180L282 65M120 20L210 280M90 245L240 40M50 210L310 130M60 120L260 270"/><path stroke="#ffccd6" stroke-width="14" d="M210 40Q270 90 210 170T220 260"/></g>'+[[95,58],[240,72],[55,147],[246,170],[125,205]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale(1.55)"><path fill="#ff414c" d="'+icons.pin+'" fill-rule="evenodd"/></g>').join('')+'<circle cx="170" cy="150" r="16" fill="#30112f22"/><circle cx="170" cy="150" r="8" fill="#30112f" stroke="white" stroke-width="2"/></svg>'
+const meals=['Café','Almoço','Lanche','Jantar'],cuis=['Amazônica','Italiana','Japonesa','Brasileira','Mexicana','Árabe','Indiana','Chinesa','Portuguesa'],cost=[30,60,100,Infinity],km=[1,3,5]
+const db=[["Café Da Manhã Tradicional","R. Bonsucesso, 251 - Aleixo",3,"02","ChIJnW70SDUFbJIRHOjpFiY-S78"],["Panificadora Eliza","Av. Paraiba, 20 - Adrianópolis",3,"02",""],["Nego Bom Padaria & Confeitaria","Av. Leonardo Malcher, 1515 - Centro",3,"02",""],["Pãozinho & Conveniência","Av. Dr. Theomario Pinto da Costa, 1416 - Chapada",3,"02","ChIJqZuOYAgQbJIR4bI34Zo_iHA"],["Panificadora e Conveniência Nordepan","Av. Castelo Branco, 1760 - Cachoeirinha",3,"02",""],["Loppiano Pizza","R. Maj. Gabriel, 1859 - Centro",1,"3",""],["Marinara Pizzaria & Restaurante","Rua Rio Jutaí, 30 - Nossa Sra. das Graças",1,"3","ChIJodJq-MUFbJIR3PFIN3Wj4Ok"],["Fascino Di Pizza","R. Alexandre Magno, 655 A - Parque Dez de Novembro",1,"13","ChIJWxqzRioFbJIRW8bqk0pOi1s"],["Paladare Pizzaria | Pizzaria em Manaus","Av. Castelo Branco, 1743 - Cachoeirinha",1,"3",""],["Sushi Ponta Negra","Av. Umberto Calderaro, 624 - Bloco 01 - Loja 02 - Adrianópolis",2,"3",""],["Sushi Ponta Negra","Posto Equador - Av. Rodrigo Otávio, 3894 - Distrito Industrial I",2,"13",""],["Suysei | Sushi & Comida Japonesa","Av. Urucará, 1147 - Cachoeirinha",2,"13",""],["Sushi Ponta Negra","Av. Djalma Batista, 935 - Lj 08 - São Geraldo",2,"3","ChIJt8_laagabJIRTs83YImtRl8"],["Sushi Ponta Negra","R. Maj. Gabriel, 676 - Lj 11 - Centro",2,"3",""],["Burgers & Burgers","Av. Umberto Calderaro, 955 - B - Lj 2 - Adrianópolis",3,"23","ChIJexHWILEabJIR6qZqt1drKUI"],["Home's Burger","Rua Rio Javari, 36 - Vieiralves",3,"23","ChIJ4auqAKsabJIROz87u8cTlQk"],["JSK BURGERS","Av. Djalma Batista, 935 - Lj 4 - São Geraldo",3,"23",""],["Dome's Burgers | Parque das Laranjeiras","Av. Prof. Nilton Lins, 202 - Flores",3,"23",""],["Winners Hamburgueria","Av. Pedro Teixeira, 3077 - Arena Mall - Chapada",3,"23",""],["Amazônico Peixaria Regional","Av. Darcy Vargas, 226 - Parque Dez de Novembro",0,"13",""],["Peixaria Morada do Peixe","Beco Goiânia, Conj. Jardim Versalles - Planalto",0,"13","ChIJNUsmDT4RbJIReT8qGllIZok"],["Restaurante Canto da Peixada","R. Emílio Moreira, 1677 - Praça 14 de Janeiro",0,"13",""],["Peixaria e Restaurante Recanto do Quixito","R. Jorge Luiz Milani, 297 - Da Paz",0,"13",""],["Aladdin Lanches","Rua André Lopes Albuquerque, 40 - Adrianópolis",5,"23","ChIJ_3WZ8rgabJIRFAU8OC6NiFc"],["Shawerma Árabe","Rua Acre, 27 - Nossa Sra. das Graças",5,"13",""],["Najua Gastronomia","R. Miranda Simões, 6 - Adrianópolis",5,"13","ChIJVbcZILUbbJIR2ZkmK6LIALY"],["Delícias do Árabe","R. 12, 418 - Parque Dez de Novembro",5,"23","ChIJOQuXIJgabJIR55WpcuOrks0"],["Café Regional Naíza","Rua Barão de Jacuí, 58 - Parque das Laranjeiras",0,"02","ChIJgZO8pV0abJIRTc8DJR9K1fk"],["Hon Café & Work","R. Salvador, 440 - Adrianópolis",0,"02",""],["Angatu Café • Centro","R. Monsenhor Coutinho, 402 - Centro",3,"02",""],["Taco Libre Mexican Food","Av. Rio Madeira, 35 - Nossa Sra. das Graças",4,"3","ChIJByqrWVMFbJIRI04XS2nSdWQ"],["Redtacos Mexican Taqueria","Av. Prof. Nilton Lins, 1984 - Flores",4,"3",""],["El Canto Loko","Av. Cravina dos Poetas, 681 - Alvorada",4,"3","ChIJFe422T4bbJIRMQpFs6x0j1w"],["El Mariachi","Av. Prof. Nilton Lins, 4545 - Flores",4,"3","ChIJc5c0be0bbJIR7GmQyxyceJw"],["China In Box • Cachoeirinha","Av. Borba, 675 - Cachoeirinha",7,"13",""],["Restaurante Peking","Av. Humboldt, 529 - Coroado",7,"13","ChIJHbOaEBIbbJIR0OB9rvOfa8U"],["China In Box • Chapada","Av. Djalma Batista, 01 - Conj. Haydéa 2 - Chapada",7,"13","ChIJ0fVGiqkabJIR2NgMr-Jjaqg"],["Coreto Manaós Café & Almoço Regional","Av. Lourenço da Silva Braga - Centro",0,"01","ChIJS4TIpQsFbJIRlFHwJpYQMhY"],["Tambaqui de Banda","R. José Clemente, 596 - Centro",0,"13",""],["O Remador - Peixaria Regional","Av. Tancredo Neves, 33 - Parque Dez de Novembro",0,"1","ChIJdc7jMowabJIRb37xnSNqzMQ"],["Das águas - Cozinha Cabocla","R. Sagrado Coração de Jesus, 234 - São Raimundo",0,"13","ChIJYUvwEgAPbJIRTYbp3cR9yAM"]].map(([name,address,c,m,pid],id)=>({id,name,address,c,m,pid,area:address.split(' - ').at(-1)}))
+const normalize=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const place=r=>encodeURIComponent(r.name+', '+r.address+', Manaus, AM, Brasil')
+const maps=r=>'https://www.google.com/maps/search/?api=1&query='+place(r)+(r.pid?'&query_place_id='+r.pid:'')
+const route=r=>'https://www.google.com/maps/dir/?api=1&destination='+place(r)+(r.pid?'&destination_place_id='+r.pid:'')
+const waze=r=>'https://www.waze.com/ul?q='+encodeURIComponent(r.address+', Manaus, AM, Brasil')+'&navigate=yes'
+const link=(url,t)=>'<a style="display:block;text-align:center;padding:12px;font-weight:700" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>'
+const browse=(all=false)=>db.filter(r=>(all||r.m.includes(String(S.meal)))&&(!S.area||r.area===S.area)&&(!S.kind||cuis[r.c]===S.kind)&&normalize(r.name+' '+r.address+' '+cuis[r.c]).includes(normalize(query)))
+function directory(){let a=browse(true).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));return '<small>'+a.length+' resultado(s)</small>'+a.map(r=>b('<strong>'+esc(r.name)+'</strong><br><small>'+esc(r.address)+'</small>','details:'+r.id,'left line')).join('')+(a.length?'':'<p>Limpe os filtros para ver todos os locais.</p>')}
+const selector=(key,label,values)=>'<select aria-label="'+label+'" data-key="'+key+'"><option value="">'+label+'</option>'+[...new Set(values)].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(x=>'<option '+(x===S[key]?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'
+const filters=()=>selector('area','Todos os bairros',db.map(r=>r.area))+selector('kind','Todos os estilos',db.map(r=>cuis[r.c]))
+const cover=r=>'<div class="hero" id="photos">'+ico('pin')+'<strong>'+esc(r.area)+'</strong>'+link(maps(r),'Ver fotos no Google Maps ↗')+'</div>'
+function photos(){}
+let S={meal:1,dist:3,price:3,area:"",kind:"",fav:{},reviews:{},prefs:[],flags:[false,false,false],name:'Visitante',list:0},session=true
+try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{session=false}
+let current=0,page='splash',trail=[],pool=[],query='',sort=0,period=0,note=0,tags=[],timer,undo
+const item=()=>db[current]
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{session=false}}
+function msg(t){clearTimeout(timer);$('toast').innerHTML=t;timer=setTimeout(()=>$('toast').innerHTML='',4000)}
+const b=(t,a,c='',label='')=>'<button type="button" data-a="'+a+'" class="'+c+'" '+(label?'aria-label="'+esc(label)+'"':'')+'>'+t+'</button>'
+const primary=(t,a)=>b(t,a,'primary'),row=(t,a)=>b('<span>'+t+'</span><span>›</span>',a,'row line'),seg=(arr,n,a)=>'<div class="seg">'+arr.map((v,i)=>b(v,a+':'+i,i===n?'on':'')).join('')+'</div>'
+function head(t,extra=''){return '<header>'+b(ico('back'),'back','','Voltar')+t+(extra||'<span style="width:35px"></span>')+'</header>'}
+const tabs={explore:'Explorar',saved:'Salvos',rank:'Progresso',profile:'Perfil'}
+const nav=k=>'<nav>'+Object.keys(tabs).map(x=>b(ico(x)+(x===k?'<small>'+tabs[x]+'</small>':''),'tab:'+x,x===k?'on':'',tabs[x])).join('')+'</nav>'
+const grid=(names,art,sel,a,cols)=>'<div class="grid" style="grid-template-columns:repeat('+cols+',1fr)">'+names.map((v,i)=>b('<span class="tile">'+art[i]+'</span>'+v,a+':'+i,sel.includes(i)?'on':'')).join('')+'</div>'
+function show(html){modal.innerHTML='<div class="stack">'+html+b('Fechar','close')+'</div>';modal.showModal()}
+function go(p,reset=false){if(reset)trail=[];else trail.push([page,current]);page=p;query='';render();window.scrollTo(0,0)}
+function back(){if(typeof location!=='undefined'&&location.search)history.replaceState(null,'',location.pathname);[page,current]=trail.pop()||['explore',0];query='';render()}
+const matches=()=>browse()
+
+let remaining=[]
+function revealChoice(count,again){
+ if(typeof window.matchMedia!=='function'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const panel=$('hunt')
+ panel.className=''
+ panel.innerHTML=logo()+'<section><div class="scanner" aria-hidden="true">'+map+'<i class="sweep"></i>'+ico('food')+'</div><div role="status"><span class="kicker">Manaus · '+count+(count===1?' opção':' opções')+'</span><h1 id="huntTitle">'+(again?'Mais uma surpresa…':'O que vai ser hoje?')+'</h1><p id="huntHint">Escolhendo entre as suas opções</p></div></section><button type="button" id="skip">Ver agora</button>'
+ panel.showModal()
+ const delay=again?680:1350
+ const found=setTimeout(()=>{
+  panel.className='found';
+  $('huntTitle').textContent='Deu match!'
+  $('huntHint').textContent=cuis[item().c]+' · '+item().area
+ },delay)
+ function finish(){
+  clearTimeout(found);clearTimeout(end)
+  if(!panel.open)return
+  panel.close();panel.innerHTML=''
+  app.classList.add('reveal')
+  const title=app.querySelector('h1')
+  if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
+ }
+ const end=setTimeout(finish,delay+570)
+ $('skip').onclick=finish
+ panel.oncancel=e=>{e.preventDefault();finish()}
+}
+function choose(arr,again=false){if(!arr.length)return show('<h2>Nenhuma opção encontrada</h2>Tente outro bairro, estilo ou ocasião.')
+let options=arr.filter(r=>!again||r.id!==current)
+if(!options.length)return show('Essa é a única opção com esses filtros.')
+if(again){const fresh=options.filter(r=>remaining.includes(r.id));if(fresh.length)options=fresh}
+pool=arr
+let weighted=options.flatMap(r=>Array(1+2*Number(S.prefs.includes(r.c))+(S.flags[2]&&S.reviews[r.id]?.note>=4?2:0)).fill(r))
+let next=weighted[Math.floor(Math.random()*weighted.length)].id
+remaining=options.filter(r=>r.id!==next).map(r=>r.id)
+if(!again)trail.push([page,current]);current=next;page='result';render();window.scrollTo(0,0);revealChoice(options.length,again)}
+const types=['Todos','Favoritos','Quero conhecer'],factors=['Comida','Atendimento','Ambiente','Preço']
+const indicator=n=>Array.from({length:5},(_,i)=>ico('rate',i<n?'#c92539':'#a88e97',i<n?'#e53243':'none')).join('')+' '+n+' de 5'
+function filtered(){return db.filter(r=>r.name.toLowerCase().includes(query.toLowerCase())&&(page==='saved'?S.fav[r.id]&&(!S.list||S.fav[r.id].type===S.list):S.reviews[r.id])).sort((a,b)=>page==='saved'?(sort?a.name.localeCompare(b.name):S.fav[b.id].time-S.fav[a.id].time):(sort?S.reviews[b.id].note-S.reviews[a.id].note:S.reviews[b.id].time-S.reviews[a.id].time))}
+function list(){let a=filtered(),saved=page==='saved';return a.map(r=>'<div class="row line">'+b('<strong>'+esc(r.name)+'</strong><br>'+(saved?cuis[r.c]+' · '+r.area+'<br><small>'+types[S.fav[r.id].type]+'</small>':indicator(S.reviews[r.id].note)+'<br><small>'+new Date(S.reviews[r.id].time).toLocaleDateString('pt-BR')+' · '+esc(S.reviews[r.id].text)+'</small>'),'details:'+r.id,'left')+b(saved?'•••':'Editar',(saved?'fav:':'rate:')+r.id,'','Opções de '+r.name)+'</div>').join('')||'<div class="box">'+(query?'Nenhum resultado.':saved?'Salve um restaurante tocando no coração.':'Suas avaliações aparecerão aqui.')+'</div>'}
+function counts(){return Object.values(S.reviews).filter(x=>period||new Date(x.time).toISOString().slice(0,7)===new Date().toISOString().slice(0,7)).length}
+const plateArt=[
+'<path d="M-61 -28H47V6Q47 50 -7 50T-61 6Z" fill="#fffbeb"/><path d="M47 -16Q92 -19 68 10L42 19" stroke="#fff9eb" stroke-width="12" fill="none"/><ellipse cx="-7" cy="-26" rx="54" ry="19" fill="#ddb28b"/><ellipse cx="-7" cy="-24" rx="47" ry="14" fill="#693026"/><path d="M-12 -22q-34 -14 -40 -3Q-32 -7 -12 -22M-4 -22q21 -14 36 -4Q15 -6 -4 -22" fill="#ffe8bc"/>',
+'<path d="M-63 -46Q0 -81 64 -46L0 67Z" fill="#ffd05d"/><path d="M-61 -46Q0 -79 61 -46" stroke="#bf522d" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-61 -50Q0 -83 61 -50" stroke="#f4a955" stroke-width="13" fill="none" stroke-linecap="round"/><g fill="#d93936"><circle cx="-22" cy="-30" r="15"/><circle cx="22" cy="-26" r="13"/><circle cx="0" cy="14" r="12"/></g><path d="M-5 -15Q-42 8 -4 3Q9 -5 -5 -15" fill="#328265"/>',
+'<g fill="#203336" stroke="#293d39" stroke-width="3"><circle cx="-34" cy="-27" r="34"/><circle cx="36" cy="-27" r="34"/><circle cy="34" r="34"/></g>'+[-34,36,0].map(x=>'<g transform="translate('+x+' '+(x?-27:34)+')"><circle r="26" fill="#fff8dd"/><circle r="16" fill="#ff845f"/><path d="M-12 5L5 -13M-6 13L12 -5" stroke="#ffd7ae" stroke-width="5"/></g>').join(''),
+'<rect x="-70" y="22" width="140" height="34" rx="17" fill="#ec953e"/><rect x="-73" y="3" width="146" height="29" rx="14" fill="#733427"/><path d="M-72 1H70L19 31Z" fill="#ffcb42"/><path d="M-73 -8q12 17 24 0t24 0t24 0t24 0t24 0t24 0" stroke="#63ac53" stroke-width="14" fill="none"/><path d="M-70 -16Q-68 -65 0 -65T70 -16Z" fill="#ffb34a"/><path d="M-37 -38l6 -4M-5 -49l6 2M29 -38l6 -2M2 -30l6 -3" stroke="#fff5cb" stroke-width="5" stroke-linecap="round"/>',
+'<path d="M-55 0L-86 -31V31Z" fill="#df723b"/><path d="M-64 0Q7 -86 79 0Q7 86 -64 0" fill="#ffa953"/><path d="M-27 -16L-12 16M-4 -20L10 17M18 -12L25 7" stroke="#ac5129" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="-5" r="5" fill="#422030"/><path d="M-29 44A35 35 0 0 0 40 44Z" fill="#c6dc6a" stroke="#65934d" stroke-width="5"/>',
+'<path d="M-75 33A75 75 0 0 1 75 33Z" fill="#e9a743"/><path d="M-68 17Q-66 -29 -42 -21Q-39 -48 -19 -30Q5 -58 20 -26Q49 -36 52 -10L71 26Z" fill="#508957"/><path d="M-42 -15l6 13M0 -24l6 19M33 -13l12 18" stroke="#f75242" stroke-width="14"/><path d="M-74 41A74 55 0 0 1 74 41Z" fill="#ffd373"/>',
+'<path d="M-40 -2L36 -71M-9 -2L67 -56" stroke="#b46b38" stroke-width="6" stroke-linecap="round"/><path d="M-60 1Q-60 -44 -32 -25T0 -23T32 -25T60 1" fill="#fcbb45" stroke="#e5822a" stroke-width="7"/><path d="M-68 -3Q-55 64 0 59T68 -3Z" fill="#d83f50"/><path d="M-60 10H60" stroke="#ffe3b0" stroke-width="6"/>'
+]
+function flavor(r){
+ const id=r.id
+ if(id<5||id>=27&&id<=29||id===37)return [0,'Que tal uma pausa sem pressa? Escolha algo para acompanhar o café e coloque a conversa em dia.']
+ if(id<=8)return [1,'Pizza para dividir? Cada um escolhe um sabor e vocês descobrem juntos qual metade acaba primeiro.']
+ if(id<=13)return [2,'Uma boa pedida para explorar a cozinha japonesa. Escolha uma peça que você adora e outra que nunca provou.']
+ if(id<=18)return [3,'Hoje é dia de hambúrguer. Chame alguém para comparar os favoritos da casa e dividir um acompanhamento.']
+ if(id<=22||id>=38)return [4,'Um convite aos sabores do Amazonas. Pergunte qual é o peixe do dia e como a casa costuma prepará-lo.']
+ if(id<=26)return [5,'Que tal conhecer um tempero árabe novo? Peça uma indicação da casa e divida a experiência com alguém.']
+ if(id<=33)return [5,'A noite pede um toque mexicano? Descubra quais molhos a casa prepara e escolha seu nível de pimenta.']
+ return [6,'Explore a cozinha chinesa em boa companhia. Pergunte quais pratos combinam para pedir no centro da mesa.']
+}
+function poster(r){
+ let art=flavor(r)[0]
+ return '<div class="postcard"><span class="ticket">'+esc(cuis[r.c])+'</span><svg class="scene" aria-hidden="true" viewBox="0 0 400 225"><g transform="translate(204 110)"><circle r="152" fill="#ffffff08"/><circle r="124" fill="none" stroke="#ffffff24" stroke-dasharray="3 7"/><path d="M-168 -4h28m-14 -14v28M140 -51h24m-12 -12v24M-130 56h16m-8 -8v16" stroke="#ffb7a0" stroke-width="3" stroke-linecap="round"/><circle cy="6" r="93" fill="#18091a" opacity=".45"/><circle r="93" fill="#fff7e5"/><circle r="80" fill="#ffe2c3" stroke="#f4ccb1" stroke-width="2"/><g class="dish">'+plateArt[art]+'</g></g></svg><small>Ilustração</small><a href="'+esc(maps(r))+'" target="_blank" rel="noopener noreferrer">Ver fotos no Maps ↗</a></div>'
+}
+function visited(){return new Set(Object.keys(S.reviews).map(i=>db[i]?.area).filter(Boolean))}
+function passport(){
+ const n=visited().size,max=new Set(db.map(r=>r.area)).size,goal=[1,3,5,10,max].find(i=>i>n)||max
+ return b('<span class="coin">'+ico('pin')+'</span><span><strong>Passaporte de Manaus</strong><small>'+(n===max?'Todos os bairros do guia!':n? n+' de '+goal+' bairros · próxima meta':'Avalie sua primeira visita e ganhe um selo')+'</small><progress value="'+n+'" max="'+goal+'"></progress></span><span>›</span>','go:passport','pass')
+}
+function celebrate(){
+ if(!document.body||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const el=document.createElement('div');el.className='burst';el.setAttribute('aria-hidden','true')
+ for(let i=0;i<24;i++){let p=document.createElement('i'),a=i*Math.PI/12;p.style.cssText='--dx:'+Math.cos(a)*(90+Math.random()*120)+'px;--dy:'+Math.sin(a)*(120+Math.random()*140)+'px;background:'+['#ef4350','#ffc15c','#892658','#65baab'][i%4];el.append(p)}
+ document.body.append(el);setTimeout(()=>el.remove(),1100)
+}
+function invitation(r){
+ const url=location.origin+location.pathname+(r?'?lugar='+r.id:'')
+ const text=r?'Vamos conhecer '+r.name+' em '+r.area+'?':'Vamos escolher onde comer em Manaus?'
+ show('<h2>'+esc(text)+'</h2><input readonly id="invite" aria-label="Link do convite" value="'+esc(url)+'">'+primary('Copiar link','copyInvite')+link('https://wa.me/?text='+encodeURIComponent(text+' '+url),'Enviar pelo WhatsApp ↗')+(navigator.share?b('Mais opções','nativeInvite'):''))
+}
+const mealDraw=['M3 6h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 8h2a3 3 0 0 1 0 6h-2M7 2v1m5-1v1M3 22h15',icons.food,'M3 10a9 7 0 0 1 18 0ZM3 14h18M3 18h18q0 4-9 4t-9-4Z','M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM18 2v7m-3-3h6'].map(d=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>')
+
+function render(){
+app.classList.remove?.('reveal')
+const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none'),'fav:'+current,'','Salvar ou editar lista'),n=Object.keys(S.reviews).length
+let html='',tab='profile'
+switch(page){
+case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Descubra restaurantes em Manaus.</p><div class="grow"></div>'+primary('Explorar restaurantes','tab:explore')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · 41 estabelecimentos reais</div>';return
+case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header><h2>Qual é a ocasião?</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+primary('Decide aí','pick')+b('Ver lista de Manaus','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
+case 'directory':tab='explore';html=head('Manaus')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
+case 'passport':{const seen=visited();html=head('Passaporte de Manaus')+'<h1>'+seen.size+' bairros explorados</h1><p>Avalie um lugar depois da visita para ganhar o selo do bairro. Cada bairro vale um selo.</p><div class="stamps">'+[...new Set(db.map(x=>x.area))].sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||a.localeCompare(b,'pt-BR')).map(area=>'<div class="stamp '+(seen.has(area)?'earned':'')+'"><span class="coin">'+ico(seen.has(area)?'rank':'pin')+'</span><b>'+esc(area)+'</b>'+(seen.has(area)?'Conquistado':'A descobrir')+'</div>').join('')+'</div>'+primary('Descobrir outro bairro','newArea');break}
+case 'result':case 'detail':{let full=page==='detail';tab='explore'
+let personal=S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' de 5':S.prefs.includes(r.c)?'Uma das suas cozinhas favoritas':visited().has(r.area)?'Volte a '+esc(r.area):'Descubra '+esc(r.area)
+html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary('Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção','again','secondary')+b('Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>';break}
+case 'saved':case 'reviews':{let saved=page==='saved';if(saved)tab='saved';html=(saved?'<h1>Salvos</h1>'+seg(types,S.list,'list'):head('Minhas avaliações'))+'<input id="search" placeholder="Buscar restaurante" aria-label="Buscar restaurante" value="'+esc(query)+'">'+b((sort?saved?'Ordem alfabética':'Maior nota':'Mais recentes')+' ⌄','sort','left')+'<div class="list" id="results">'+list()+'</div><div class="grow"></div>'+(saved?primary(filtered().length?'Decide entre os salvos':'Explorar restaurantes','pickSaved'):'');break}
+case 'rate':html=head('Avaliar visita')+'<h2>'+r.name+'</h2><h1>Como foi sua visita?</h1><div class="row stars" id="stars">'+stars()+'</div><h2>O que influenciou sua nota?</h2><div class="wrap">'+factors.map((v,i)=>b(v,'tag:'+i,'pill '+(tags.includes(i)?'on':''))).join('')+'</div><label>Comentário (opcional)<textarea id="comment" maxlength="500" placeholder="Conte como foi sua experiência">'+esc(S.reviews[current]?.text||'')+'</textarea></label><small>A avaliação fica neste dispositivo.</small>'+primary('Salvar avaliação','submit')+b('Agora não','back');break
+case 'profile':html='<h1>Perfil</h1>'+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
+case 'prefs':html=head('Preferências')+'<h1>Quais cozinhas você curte?</h1><p>Escolha quantas quiser. Você ainda vai receber sugestões de outros estilos.</p>'+grid(cuis,['🐟','🍕','🍣','🍲','🌮','🧆','🍛','🍜','🥧'],draft,'pref',3)+b('Limpar seleção','clear')+primary('Salvar preferências','commit');break
+case 'privacy':html=head('Privacidade')+'<h1>Você escolhe o que compartilhar</h1>'+['Personalizar sugestões'].map(t=>'<label class="row line"><span><b>'+t+'</b><br><small>'+'Dar prioridade aos locais com notas 4 ou 5.'+'</small></span><input type="checkbox" data-flag="2" '+(S.flags[2]?'checked':'')+'></label>').join('')+row('Gerenciar meus dados','data')+row('Privacidade desta versão','policy');break
+case 'rank':{tab='rank';html='<h1>Meu progresso</h1>'+seg(['Este mês','Geral'],period,'period')+'<div class="box"><span class="score">'+counts()*10+' pontos</span><p>'+counts()+' avaliações</p></div>'+row('Minhas avaliações','go:reviews')+row('Conquistas','go:awards')+primary('Como ganhar pontos','points');break}
+case 'awards':{const areas=new Set(Object.keys(S.reviews).map(id=>db[id].area)).size;html=head('Conquistas')+'<div class="box score">'+([1,5,25,41].filter(v=>v<=n).length+Number(areas>=3))+' de 5 medalhas</div>'+[['🏅 Estreia',1],['📍 Explorador',5],['🧭 Viajante',3],['⭐ Especialista',25],['👨‍🍳 Mestre gastronômico',41]].map(([name,target],i)=>{let value=i===2?areas:n;return '<div class="stack line"><b>'+name+'</b><progress style="width:100%;accent-color:#c92539" value="'+Math.min(target,value)+'" max="'+target+'"></progress><small>'+(value>=target?'Conquistada':value+' de '+target+(i===2?' bairros':' restaurantes avaliados'))+'</small></div>'}).join('');break}
+}
+app.innerHTML=html+'<div class="grow"></div><div class="badge">'+(session?'Manaus · dados salvos neste navegador':'Dados apenas nesta sessão')+'</div>'+nav(tab);if(page==='result'||page==='detail')photos(r)}
+let draft=[]
+function stars(){return [1,2,3,4,5].map(i=>b(ico('rate',i<=note?'#c92539':'#937887',i<=note?'#e53243':'none'),'note:'+i,'',i+' de 5')).join('')+'<b>'+note+'/5</b>'}
+function toggle(arr,i){return arr.includes(i)?arr.filter(v=>v!==i):[...arr,i]}
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(page==='directory'){$('results').innerHTML=directory();return}$('results').innerHTML=list();let btn=app.querySelector('[data-a=pickSaved]');if(btn)btn.textContent=filtered().length?'Decide entre os salvos':'Explorar restaurantes'}})
+document.addEventListener('change',e=>{if(['area','kind'].includes(e.target.dataset.key)){S[e.target.dataset.key]=e.target.value;save();render();return}if(e.target.dataset.flag===undefined)return;let i=+e.target.dataset.flag;S.flags[i]=e.target.checked;save();})
+document.addEventListener('click',e=>{
+let btn=e.target.closest('button[data-a]');if(!btn)return
+let [a,x]=btn.dataset.a.split(':'),i=Number(x);modal.close()
+switch(a){
+case 'close':return
+case 'tab':period=sort=0;go(x,true);return
+case 'go':draft=[...S.prefs];sort=0;go(x);return
+case 'back':back();return
+case 'meal':case 'price':case 'dist':case 'list':S[a]=i;break
+case 'city':return go('directory')
+case 'reset':S.area=S.kind=query='';break
+case 'pick':query='';return choose(matches())
+case 'again':return choose(pool,true)
+case 'pickSaved':return filtered().length?choose(filtered()):go('explore',true)
+case 'details':trail.push([page,current]);current=i;page='detail';query='';window.scrollTo(0,0);break
+case 'fav':return show('<h2>'+db[i].name+'</h2>'+b('♥ Favoritos','favorite:'+i,'pill')+b('Quero conhecer','wish:'+i,'pill')+(S.fav[i]?b('Remover dos salvos','remove:'+i):''))
+case 'favorite':case 'wish':S.fav[i]={type:a==='favorite'?1:2,time:Date.now()};msg(a==='favorite'?'♥ Adicionado aos favoritos':'Salvo em Quero conhecer');break
+case 'remove':undo=[i,S.fav[i]];delete S.fav[i];msg('Removido '+b('Desfazer','undo'));break
+case 'undo':if(undo)S.fav[undo[0]]=undo[1];undo=null;msg('Restaurado');break
+case 'route':return show('<h2>'+esc(item().name)+'</h2>'+esc(item().address)+link(route(item()),'Google Maps ↗')+link(waze(item()),'Waze ↗'))
+case 'share':return invitation(item())
+case 'inviteApp':return invitation(null)
+case 'copyInvite':{const url=$('invite').value;const fallback=()=>{modal.showModal();$('invite').select();msg('Selecione e copie o link')};if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>msg('Link copiado!')).catch(fallback);else fallback();return}
+case 'nativeInvite':navigator.share({title:'Decide Aí',text:modal.querySelector('h2').textContent,url:$('invite').value}).catch(()=>{});return
+case 'wishlist':if(S.fav[current])return show('<h2>Já está na sua lista</h2>'+b('Ver salvos','tab:saved')+b('Remover','remove:'+current));S.fav[current]={type:2,time:Date.now()};msg('Salvo em Quero conhecer ♥');celebrate();break
+case 'newArea':{let places=db.filter(x=>!visited().has(x.area));return choose(places.length?places:db)}
+case 'rate':note=S.reviews[i]?.note||0;tags=[...(S.reviews[i]?.tags||[])];go('rate');current=i;break
+case 'tag':tags=toggle(tags,i);btn.classList.toggle('on');return
+case 'note':note=i;$('stars').innerHTML=stars();return
+case 'submit':{let first=!S.reviews[current],newStamp=!visited().has(item().area),area=item().area;if(!note)return msg('Escolha uma nota de 1 a 5');S.reviews[current]={note,tags,text:$('comment').value.trim(),time:S.reviews[current]?.time||Date.now()};save();back();if(first)celebrate();msg(newStamp?'Novo selo · '+esc(area)+' · +10 pontos':first?'Visita avaliada · +10 pontos':'Avaliação atualizada');return}
+case 'pref':draft=toggle(draft,i);break
+case 'clear':draft=[];break
+case 'commit':S.prefs=[...draft];save();back();msg('Preferências salvas');return
+case 'period':period=i;break
+case 'sort':sort=1-sort;break
+case 'points':return show('Cada restaurante avaliado pela primeira vez rende 10 pontos. Editar a nota não soma pontos.')
+case 'edit':return show('<label>Apelido<input id="nickname" maxlength="24" value="'+esc(S.name)+'"></label>'+primary('Salvar','rename'))
+case 'rename':S.name=$('nickname').value.trim()||'Visitante';break
+case 'policy':return show('O perfil, as escolhas e as avaliações ficam neste dispositivo. A localização não é armazenada. Os links de fotos e rotas abrem serviços externos. As avaliações e os favoritos são privados. As rotas enviam o endereço ao serviço escolhido. Só o restaurante é incluído no link do convite. A fonte usa Google Fonts. Os dados ficam neste navegador.')
+case 'data':return show('Apagar as avaliações, listas e preferências deste navegador?'+b('Apagar dados locais','erase','pill'))
+case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
+}
+save();render()})
+const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
+if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
+</script></html>
