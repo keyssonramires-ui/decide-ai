@@ -222,7 +222,7 @@ async function googleSearch(more=false){
    if(!p.id||!p.displayName?.text||liveRows.some(x=>x.pid===p.id))continue
    liveRows.push({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]})
   }
-  liveNext=data.next||''
+  liveNext=data.next||'';quickMerge(liveRows)
   if(!liveRows.length)liveMessage='Nenhum resultado. Tente outro bairro ou estilo.'
  }catch{liveMessage='Não foi possível consultar o Google agora. Tente novamente ou volte ao guia.'}
  finally{liveBusy=false;googleRefresh()}
@@ -235,26 +235,69 @@ function googlePick(again){
  if(again)render();else go('googleSpot')
  revealChoice(choices.length,again,'Manaus · Google Maps')
 }
-function googleSpot(){
- const p=liveRows[liveIndex],mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address)+'&query_place_id='+encodeURIComponent(p.pid)
- return head('Sugestão em Manaus')+'<div class="hero">'+ico('pin')+link(mapsUrl,'Ver fotos e avaliações ↗')+'</div><span style="font:500 15px Arial;color:#454545">Google Maps</span><h1>'+esc(p.name)+'</h1><p>'+esc(p.address)+'</p>'+gAttribution(p)+'<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(p.address)+'&amp;destination_place_id='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener">Como chegar</a>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+p.name+'? '+mapsUrl),'Convidar pelo WhatsApp ↗')+(liveRows.length>1?b('Ver outra opção','googleAgain','secondary'):'')+legalPlaces
+function googleSpot(p=liveRows[liveIndex],mixed=false){
+ const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address)+'&query_place_id='+encodeURIComponent(p.pid)
+ return head('Sugestão em Manaus')+'<div class="hero">'+ico('pin')+link(mapsUrl,'Ver fotos e avaliações ↗')+'</div><span style="font:500 15px Arial;color:#454545">Google Maps</span><h1>'+esc(p.name)+'</h1><p>'+esc(p.address)+'</p>'+gAttribution(p)+'<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(p.address)+'&amp;destination_place_id='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener">Como chegar</a>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+p.name+'? '+mapsUrl),'Convidar pelo WhatsApp ↗')+(mixed||liveRows.length>1?b('Ver outra opção',mixed?'quickAgain':'googleAgain','secondary'):'')+legalPlaces
 }
 
+
+let quickBusy=false,quickLoaded=false,quickPlace,quickPool=[],quickSeen=new Set(),quickExtra=new Map()
+function quickInfo(){return '<small class="center">'+quickPool.length+' opções · '+(quickPool.length>db.length?'Guia local e Google Maps':'Somente guia local · Google indisponível')+'</small>'}
+function quickMerge(rows){
+ for(const p of rows)if(p.pid)quickExtra.set(p.pid,p)
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
+ const same=(a,b)=>a.pid&&b.pid?a.pid===b.pid:norm(a.name)===norm(b.name)&&norm(a.address.split(' - ')[0])===norm(b.address.split(' - ')[0])
+ quickPool=db.slice()
+ for(const p of quickExtra.values())if(!quickPool.some(r=>same(r,p)))quickPool.push(p)
+}
+async function quickStart(){
+ if(quickBusy)return
+ quickBusy=true
+ if(!quickLoaded){
+  app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center" role="status">Buscando em Manaus…</h1><div class="grow"></div>'
+  if(liveRows.length&&!liveArea&&!liveTerm)quickLoaded=true
+  else try{
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8500)
+   try{
+    const res=await fetch(placesEndpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal})
+    const d=await res.json()
+    if(res.ok&&Array.isArray(d.places)&&d.places.length){
+     const rows=d.places.filter(p=>p.id&&p.displayName?.text).map(p=>({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]}))
+     quickMerge(rows);quickLoaded=!!rows.length
+     if(!liveRows.length&&!liveBusy){liveRows=rows;liveNext=d.next||'';liveArea=liveTerm=liveMessage='';liveSeen=[]}
+    }
+   }finally{clearTimeout(timeout)}
+  }catch{}
+ }
+ quickMerge(liveRows);quickBusy=false;quickDraw(false)
+}
+function quickDraw(again){
+ let options=quickPool.filter(r=>!quickSeen.has(r))
+ if(!options.length){quickSeen.clear();options=quickPool.filter(r=>r!==quickPlace)}
+ quickPlace=options[Math.floor(Math.random()*options.length)]
+ quickSeen.add(quickPlace)
+ if(!again)trail.push([page,current])
+ const local=quickPlace.id!==undefined
+ if(local)current=quickPlace.id
+ page=local?'quickLocal':'quickMap'
+ render();window.scrollTo(0,0);revealChoice(options.length,again,local?'Guia de Manaus':'Google Maps')
+}
 function render(){
 app.classList.remove?.('reveal')
 const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none'),'fav:'+current,'','Salvar ou editar lista'),n=Object.keys(S.reviews).length
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Descubra restaurantes em Manaus.</p><div class="grow"></div>'+primary('Explorar restaurantes','tab:explore')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · guia local e pesquisa no Google Maps</div>';return
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · guia local e pesquisa no Google Maps</div>';return
 case 'google':tab='explore';html=googlePane();break
 case 'googleSpot':tab='explore';html=googleSpot();break
-case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header><h2>Qual é a ocasião?</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+primary('Decide aí','pick')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os 41 do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
+case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os 41 do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
 case 'directory':tab='explore';html=head('Guia de Manaus')+b('Buscar no Google Maps','launchGoogle','secondary')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
 case 'passport':{const seen=visited();html=head('Passaporte de Manaus')+'<h1>'+seen.size+' bairros explorados</h1><p>Avalie um lugar depois da visita para ganhar o selo do bairro. Cada bairro vale um selo.</p><div class="stamps">'+[...new Set(db.map(x=>x.area))].sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||a.localeCompare(b,'pt-BR')).map(area=>'<div class="stamp '+(seen.has(area)?'earned':'')+'"><span class="coin">'+ico(seen.has(area)?'rank':'pin')+'</span><b>'+esc(area)+'</b>'+(seen.has(area)?'Conquistado':'A descobrir')+'</div>').join('')+'</div>'+primary('Descobrir outro bairro','newArea');break}
-case 'result':case 'detail':{let full=page==='detail';tab='explore'
+case 'quickMap':tab='explore';html=googleSpot(quickPlace,true)+quickInfo();break
+case 'quickLocal':case 'result':case 'detail':{let full=page==='detail';tab='explore'
 let personal=S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' de 5':S.prefs.includes(r.c)?'Uma das suas cozinhas favoritas':visited().has(r.area)?'Volte a '+esc(r.area):'Descubra '+esc(r.area)
-html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary('Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção','again','secondary')+b('Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>';break}
+html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary('Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção',page==='quickLocal'?'quickAgain':'again','secondary')+b('Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>'+(page==='quickLocal'?quickInfo():'');break}
 case 'saved':case 'reviews':{let saved=page==='saved';if(saved)tab='saved';html=(saved?'<h1>Salvos</h1>'+seg(types,S.list,'list'):head('Minhas avaliações'))+'<input id="search" placeholder="Buscar restaurante" aria-label="Buscar restaurante" value="'+esc(query)+'">'+b((sort?saved?'Ordem alfabética':'Maior nota':'Mais recentes')+' ⌄','sort','left')+'<div class="list" id="results">'+list()+'</div><div class="grow"></div>'+(saved?primary(filtered().length?'Decide entre os salvos':'Explorar restaurantes','pickSaved'):'');break}
 case 'rate':html=head('Avaliar visita')+'<h2>'+r.name+'</h2><h1>Como foi sua visita?</h1><div class="row stars" id="stars">'+stars()+'</div><h2>O que influenciou sua nota?</h2><div class="wrap">'+factors.map((v,i)=>b(v,'tag:'+i,'pill '+(tags.includes(i)?'on':''))).join('')+'</div><label>Comentário (opcional)<textarea id="comment" maxlength="500" placeholder="Conte como foi sua experiência">'+esc(S.reviews[current]?.text||'')+'</textarea></label><small>A avaliação fica neste dispositivo.</small>'+primary('Salvar avaliação','submit')+b('Agora não','back');break
 case 'profile':html='<h1>Perfil</h1>'+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
@@ -273,6 +316,8 @@ document.addEventListener('click',e=>{
 let btn=e.target.closest('button[data-a]');if(!btn)return
 let [a,x]=btn.dataset.a.split(':'),i=Number(x);modal.close()
 switch(a){
+case 'quick':return quickStart()
+case 'quickAgain':return quickDraw(true)
 case 'close':return
 case 'tab':period=sort=0;go(x,true);return
 case 'go':draft=[...S.prefs];sort=0;go(x);return
