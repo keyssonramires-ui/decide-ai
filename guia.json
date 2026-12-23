@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "locais": [
+    {
+      "id": 0,
+      "name": "Café Da Manhã Tradicional",
+      "address": "R. Bonsucesso, 251 - Aleixo",
+      "c": 3,
+      "m": "02",
+      "pid": "ChIJnW70SDUFbJIRHOjpFiY-S78"
+    },
+    {
+      "id": 1,
+      "name": "Panificadora Eliza",
+      "address": "Av. Paraiba, 20 - Adrianópolis",
+      "c": 3,
+      "m": "02",
+      "pid": ""
+    },
+    {
+      "id": 2,
+      "name": "Nego Bom Padaria & Confeitaria",
+      "address": "Av. Leonardo Malcher, 1515 - Centro",
+      "c": 3,
+      "m": "02",
+      "pid": ""
+    },
+    {
+      "id": 3,
+      "name": "Pãozinho & Conveniência",
+      "address": "Av. Dr. Theomario Pinto da Costa, 1416 - Chapada",
+      "c": 3,
+      "m": "02",
+      "pid": "ChIJqZuOYAgQbJIR4bI34Zo_iHA"
+    },
+    {
+      "id": 4,
+      "name": "Panificadora e Conveniência Nordepan",
+      "address": "Av. Castelo Branco, 1760 - Cachoeirinha",
+      "c": 3,
+      "m": "02",
+      "pid": ""
+    },
+    {
+      "id": 5,
+      "name": "Loppiano Pizza",
+      "address": "R. Maj. Gabriel, 1859 - Centro",
+      "c": 1,
+      "m": "3",
+      "pid": ""
+    },
+    {
+      "id": 6,
+      "name": "Marinara Pizzaria & Restaurante",
+      "address": "Rua Rio Jutaí, 30 - Nossa Sra. das Graças",
+      "c": 1,
+      "m": "3",
+      "pid": "ChIJodJq-MUFbJIR3PFIN3Wj4Ok"
+    },
+    {
+      "id": 7,
+      "name": "Fascino Di Pizza",
+      "address": "R. Alexandre Magno, 655 A - Parque Dez de Novembro",
+      "c": 1,
+      "m": "13",
+      "pid": "ChIJWxqzRioFbJIRW8bqk0pOi1s"
+    },
+    {
+      "id": 8,
+      "name": "Paladare Pizzaria | Pizzaria em Manaus",
+      "address": "Av. Castelo Branco, 1743 - Cachoeirinha",
+      "c": 1,
+      "m": "3",
+      "pid": ""
+    },
+    {
+      "id": 9,
+      "name": "Sushi Ponta Negra",
+      "address": "Av. Umberto Calderaro, 624 - Bloco 01 - Loja 02 - Adrianópolis",
+      "c": 2,
+      "m": "3",
+      "pid": ""
+    },
+    {
+      "id": 10,
+      "name": "Sushi Ponta Negra",
+      "address": "Posto Equador - Av. Rodrigo Otávio, 3894 - Distrito Industrial I",
+      "c": 2,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 11,
+      "name": "Suysei | Sushi & Comida Japonesa",
+      "address": "Av. Urucará, 1147 - Cachoeirinha",
+      "c": 2,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 12,
+      "name": "Sushi Ponta Negra",
+      "address": "Av. Djalma Batista, 935 - Lj 08 - São Geraldo",
+      "c": 2,
+      "m": "3",
+      "pid": "ChIJt8_laagabJIRTs83YImtRl8"
+    },
+    {
+      "id": 13,
+      "name": "Sushi Ponta Negra",
+      "address": "R. Maj. Gabriel, 676 - Lj 11 - Centro",
+      "c": 2,
+      "m": "3",
+      "pid": ""
+    },
+    {
+      "id": 14,
+      "name": "Burgers & Burgers",
+      "address": "Av. Umberto Calderaro, 955 - B - Lj 2 - Adrianópolis",
+      "c": 3,
+      "m": "23",
+      "pid": "ChIJexHWILEabJIR6qZqt1drKUI"
+    },
+    {
+      "id": 15,
+      "name": "Home's Burger",
+      "address": "Rua Rio Javari, 36 - Vieiralves",
+      "c": 3,
+      "m": "23",
+      "pid": "ChIJ4auqAKsabJIROz87u8cTlQk"
+    },
+    {
+      "id": 16,
+      "name": "JSK BURGERS",
+      "address": "Av. Djalma Batista, 935 - Lj 4 - São Geraldo",
+      "c": 3,
+      "m": "23",
+      "pid": ""
+    },
+    {
+      "id": 17,
+      "name": "Dome's Burgers | Parque das Laranjeiras",
+      "address": "Av. Prof. Nilton Lins, 202 - Flores",
+      "c": 3,
+      "m": "23",
+      "pid": ""
+    },
+    {
+      "id": 18,
+      "name": "Winners Hamburgueria",
+      "address": "Av. Pedro Teixeira, 3077 - Arena Mall - Chapada",
+      "c": 3,
+      "m": "23",
+      "pid": ""
+    },
+    {
+      "id": 19,
+      "name": "Amazônico Peixaria Regional",
+      "address": "Av. Darcy Vargas, 226 - Parque Dez de Novembro",
+      "c": 0,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 20,
+      "name": "Peixaria Morada do Peixe",
+      "address": "Beco Goiânia, Conj. Jardim Versalles - Planalto",
+      "c": 0,
+      "m": "13",
+      "pid": "ChIJNUsmDT4RbJIReT8qGllIZok"
+    },
+    {
+      "id": 21,
+      "name": "Restaurante Canto da Peixada",
+      "address": "R. Emílio Moreira, 1677 - Praça 14 de Janeiro",
+      "c": 0,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 22,
+      "name": "Peixaria e Restaurante Recanto do Quixito",
+      "address": "R. Jorge Luiz Milani, 297 - Da Paz",
+      "c": 0,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 23,
+      "name": "Aladdin Lanches",
+      "address": "Rua André Lopes Albuquerque, 40 - Adrianópolis",
+      "c": 5,
+      "m": "23",
+      "pid": "ChIJ_3WZ8rgabJIRFAU8OC6NiFc"
+    },
+    {
+      "id": 24,
+      "name": "Shawerma Árabe",
+      "address": "Rua Acre, 27 - Nossa Sra. das Graças",
+      "c": 5,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 25,
+      "name": "Najua Gastronomia",
+      "address": "R. Miranda Simões, 6 - Adrianópolis",
+      "c": 5,
+      "m": "13",
+      "pid": "ChIJVbcZILUbbJIR2ZkmK6LIALY"
+    },
+    {
+      "id": 26,
+      "name": "Delícias do Árabe",
+      "address": "R. 12, 418 - Parque Dez de Novembro",
+      "c": 5,
+      "m": "23",
+      "pid": "ChIJOQuXIJgabJIR55WpcuOrks0"
+    },
+    {
+      "id": 27,
+      "name": "Café Regional Naíza",
+      "address": "Rua Barão de Jacuí, 58 - Parque das Laranjeiras",
+      "c": 0,
+      "m": "02",
+      "pid": "ChIJgZO8pV0abJIRTc8DJR9K1fk"
+    },
+    {
+      "id": 28,
+      "name": "Hon Café & Work",
+      "address": "R. Salvador, 440 - Adrianópolis",
+      "c": 0,
+      "m": "02",
+      "pid": ""
+    },
+    {
+      "id": 29,
+      "name": "Angatu Café • Centro",
+      "address": "R. Monsenhor Coutinho, 402 - Centro",
+      "c": 3,
+      "m": "02",
+      "pid": ""
+    },
+    {
+      "id": 30,
+      "name": "Taco Libre Mexican Food",
+      "address": "Av. Rio Madeira, 35 - Nossa Sra. das Graças",
+      "c": 4,
+      "m": "3",
+      "pid": "ChIJByqrWVMFbJIRI04XS2nSdWQ"
+    },
+    {
+      "id": 31,
+      "name": "Redtacos Mexican Taqueria",
+      "address": "Av. Prof. Nilton Lins, 1984 - Flores",
+      "c": 4,
+      "m": "3",
+      "pid": ""
+    },
+    {
+      "id": 32,
+      "name": "El Canto Loko",
+      "address": "Av. Cravina dos Poetas, 681 - Alvorada",
+      "c": 4,
+      "m": "3",
+      "pid": "ChIJFe422T4bbJIRMQpFs6x0j1w"
+    },
+    {
+      "id": 33,
+      "name": "El Mariachi",
+      "address": "Av. Prof. Nilton Lins, 4545 - Flores",
+      "c": 4,
+      "m": "3",
+      "pid": "ChIJc5c0be0bbJIR7GmQyxyceJw"
+    },
+    {
+      "id": 34,
+      "name": "China In Box • Cachoeirinha",
+      "address": "Av. Borba, 675 - Cachoeirinha",
+      "c": 7,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 35,
+      "name": "Restaurante Peking",
+      "address": "Av. Humboldt, 529 - Coroado",
+      "c": 7,
+      "m": "13",
+      "pid": "ChIJHbOaEBIbbJIR0OB9rvOfa8U"
+    },
+    {
+      "id": 36,
+      "name": "China In Box • Chapada",
+      "address": "Av. Djalma Batista, 01 - Conj. Haydéa 2 - Chapada",
+      "c": 7,
+      "m": "13",
+      "pid": "ChIJ0fVGiqkabJIR2NgMr-Jjaqg"
+    },
+    {
+      "id": 37,
+      "name": "Coreto Manaós Café & Almoço Regional",
+      "address": "Av. Lourenço da Silva Braga - Centro",
+      "c": 0,
+      "m": "01",
+      "pid": "ChIJS4TIpQsFbJIRlFHwJpYQMhY"
+    },
+    {
+      "id": 38,
+      "name": "Tambaqui de Banda",
+      "address": "R. José Clemente, 596 - Centro",
+      "c": 0,
+      "m": "13",
+      "pid": ""
+    },
+    {
+      "id": 39,
+      "name": "O Remador - Peixaria Regional",
+      "address": "Av. Tancredo Neves, 33 - Parque Dez de Novembro",
+      "c": 0,
+      "m": "1",
+      "pid": "ChIJdc7jMowabJIRb37xnSNqzMQ"
+    },
+    {
+      "id": 40,
+      "name": "Das águas - Cozinha Cabocla",
+      "address": "R. Sagrado Coração de Jesus, 234 - São Raimundo",
+      "c": 0,
+      "m": "13",
+      "pid": "ChIJYUvwEgAPbJIRTYbp3cR9yAM"
+    }
+  ]
+}

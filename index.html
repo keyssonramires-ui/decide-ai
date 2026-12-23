@@ -5,8 +5,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Decide Aí">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<meta name="decide-release" content="20261222.2"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
 <style>
+#refreshApp[hidden]{display:none!important}
 
 *{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f1e9e8;color:#30112f;font:500 15px/1.45 system-ui,sans-serif}main{max-width:480px;margin:auto;background:#fff8f5;min-height:100dvh;box-shadow:0 0 65px #30112f12;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 23px max(18px,env(safe-area-inset-bottom));gap:21px}h1,h2,p{margin:0}h1{font-size:30px;line-height:1.14;letter-spacing:-1.2px;font-weight:800}h2{font-size:19px;letter-spacing:-.6px}small,.muted{font-size:13px;color:#775569}button,input,textarea,select{color:inherit;font:inherit;border:0;background:none;min-height:44px;border-radius:14px}button{cursor:pointer;font-weight:650;padding:6px;transition:transform .13s}button:active{transform:translateY(3px)}button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #a41d50}input,textarea,select{max-width:100%;min-width:0;background:white;border:1px solid #e6d8dc;padding:11px;width:100%}input[type=checkbox]{width:24px;accent-color:#c92539}textarea{height:108px}.row,header,nav,.seg,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{min-width:0}header{font-size:18px;font-weight:800}header button{font-size:14px}svg{width:23px;height:23px;vertical-align:middle;flex:none}.logo{justify-content:center;font-size:23px;font-weight:800;letter-spacing:-1.3px}.logo svg{width:37px;height:37px;filter:drop-shadow(0 3px 3px #77122026)}em,.on{color:#c92539;font-style:normal}.big{flex-direction:column;font-size:46px;letter-spacing:-3px}.big svg{width:142px;height:142px}.grow{flex:1}.center{text-align:center}.stack{display:grid;gap:13px}.primary{background:linear-gradient(#ed344a,#c92539 60%,#bb152f);box-shadow:inset 0 2px 2px #ffffff65,0 4px #99152a,0 8px 12px #aa172333;color:white;min-height:52px;width:100%;font-weight:800;font-size:17px;margin:4px 0}.primary:active{box-shadow:0 1px #99152a}.seg{background:#f4ecec;border-radius:15px;gap:0}.seg button,nav button{flex:1;font-size:13px;padding:4px}.on,.pill.on{background:#ffdfE1;color:#a81230;font-weight:800}.pill{border:1px solid #e5d4da;padding:9px 14px;border-radius:25px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.grid button{padding:0;font-size:13px}.tile{display:grid;place-items:center;aspect-ratio:1;max-width:82px;margin:0 auto 6px;border:1px solid #ebdadd;border-radius:50%;font-size:clamp(27px,9vw,42px)}.tile.on{border-color:#ff414c}.grid .on{background:none;color:#ba1830}.grid .on .tile{background:#ffdfE1}.line{border-bottom:1px solid #eddde0;padding:12px 0}.box{background:#ffe8e7;padding:18px;border-radius:21px}.wrap{display:flex;gap:8px;flex-wrap:wrap}nav{border-top:1px solid #efdcdf;padding-top:10px}nav .on{background:none;color:#c92539}nav small{display:block;color:inherit;font-size:11px}nav svg{width:25px;height:25px}.badge{color:#93536a;font-size:11px;text-align:center}.hero{height:clamp(125px,24vh,230px);display:grid;place-content:center;justify-items:center;gap:9px;background:radial-gradient(#fff,#ffdfE1);border-radius:26px}.hero svg{width:72px;height:72px;color:#c92539}.map{width:100%;height:clamp(175px,34vh,340px)}.left{text-align:left;flex:1}.score{font-size:27px;font-weight:800}.stars button{flex:1;padding:0}.stars svg{width:38px;height:46px}dialog{border:0;border-radius:24px;padding:25px;color:inherit;width:min(90%,395px);background:#fff8f5}dialog::backdrop{background:#30112f55}#toast{position:fixed;bottom:90px;background:#30112f;color:white;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:20px;z-index:5;width:max-content;max-width:94vw}#toast:empty{display:none}#toast button{color:pink}button strong{font-size:16px}.list{display:grid;gap:2px}.list .row{gap:6px}.choice{font-size:14px}a{color:#ad1534} @media(max-width:365px){main{padding:18px 14px;gap:16px}.seg button{font-size:12px}.logo{font-size:19px}}@media(prefers-reduced-motion:reduce){*{transition:none}}
 
@@ -81,7 +82,7 @@ main:has(.postcard){gap:12px}main:has(.postcard) header{font-size:14px}
 #toast{z-index:1010}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 </style>
-<main id="app"></main><dialog id="hunt" aria-label="Escolhendo restaurante"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<button hidden id="refreshApp" style="position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#30112f;color:white;border-radius:28px;padding:13px 20px;white-space:nowrap">Nova versão · Atualizar</button><main id="app"></main><dialog id="hunt" aria-label="Escolhendo restaurante"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),key='decideai.manaus.2'
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -216,12 +217,13 @@ function googleRefresh(){if(page==='google'&&$('gResults'))$('gResults').innerHT
 async function googleSearch(more=false){
  if(offline())return msg('Sem conexão. Use o sorteio do guia local.')
  if(liveBusy||more&&!liveNext)return
+ if(more&&listDay!==dayKey()){liveNext='';liveMessage='Novo dia. Toque em buscar para renovar os resultados.';googleRefresh();return}
  const url=new URL(placesEndpoint)
  if(more)url.searchParams.set('next',liveNext)
  else{
   const area=$('gArea').value.trim(),kind=$('gKind').value.trim()
   if(!/^[A-Za-zÀ-ÿ0-9 .'-]{0,50}$/.test(area)||!/^[A-Za-zÀ-ÿ .'-]{0,32}$/.test(kind))return msg('Use letras, espaços e hífens nos filtros')
-  if(liveRows.length&&area===liveArea&&kind===liveTerm)return msg('Esta busca já está na tela')
+  if(listDay===dayKey()&&liveRows.length&&area===liveArea&&kind===liveTerm)return msg('Esta busca já está na tela')
   liveRows=[];liveNext='';liveSeen=[];liveTerm=kind;liveArea=area
   url.searchParams.set('area',area);url.searchParams.set('kind',kind)
  }
@@ -236,7 +238,7 @@ async function googleSearch(more=false){
    if(!p.id||!p.displayName?.text||liveRows.some(x=>x.pid===p.id))continue
    liveRows.push({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]})
   }
-  liveNext=data.next||'';quickMerge(liveRows)
+  liveNext=data.next||'';listDay=dayKey();quickMerge(liveRows)
   if(!liveRows.length)liveMessage='Nenhum resultado. Tente outro bairro ou estilo.'
  }catch{liveMessage='Não foi possível consultar o Google agora. Tente novamente ou volte ao guia.'}
  finally{liveBusy=false;googleRefresh()}
@@ -256,6 +258,58 @@ function googleSpot(p=liveRows[liveIndex],mixed=false){
 
 
 let quickBusy=false,quickLoaded=false,quickPlace,quickPool=[],quickSeen=new Set(),quickExtra=new Map()
+const dayKey=()=>new Date(Date.now()-14400000).toISOString().slice(0,10)
+let poolDay=dayKey(),listDay='',lastCheck=0,checking=null,updateReady=false,guideTime='',retryAt=0
+const guideKey='decide.guia.1'
+function extendGuide(data){
+ if(data?.schema!==1||!Array.isArray(data.locais)||data.locais.length<=db.length)return false
+ const extra=[],names=new Set(db.map(r=>normalize(r.name+' '+r.address))),ids=new Set(db.map(r=>r.pid).filter(Boolean))
+ for(let i=0;i<data.locais.length;i++){
+  const r=data.locais[i]
+  if(!r||r.id!==i)return false
+  if(i<db.length){if(db[i].name!==r.name||db[i].address!==r.address)return false;continue}
+  const {id,name,address,c,m,pid=''}=r
+  if(![name,address].every(x=>typeof x==='string'&&x.trim()&&x.length<=200&&!/[<>&"\x00-\x1f]/.test(x.replaceAll('&','')))||
+     !address.includes(' - ')||!Number.isInteger(c)||!cuis[c]||typeof m!=='string'||!/^[0-3]{1,4}$/.test(m)||typeof pid!=='string'||!/^[a-zA-Z0-9_-]{0,200}$/.test(pid))return false
+  const n=normalize(name+' '+address)
+  if(names.has(n)||pid&&ids.has(pid))return false
+  names.add(n);if(pid)ids.add(pid)
+  extra.push({id,name,address,c,m,pid,area:address.split(' - ').at(-1)})
+ }
+ db.push(...extra)
+ if(quickPool.length)quickMerge([])
+ return true
+}
+function dailySync(force=false){
+ if(offline()||typeof location==='undefined')return
+ if(checking)return checking
+ if(!force&&Date.now()-lastCheck<(guideTime===dayKey()?3600000:60000))return
+ lastCheck=Date.now()
+ checking=(async()=>{
+  const ctl=new AbortController(),stop=setTimeout(()=>ctl.abort(),7000)
+  const get=async path=>{const r=await fetch(path,{cache:'no-store',credentials:'omit',signal:ctl.signal});if(!r.ok)throw Error();return r}
+  try{
+   await Promise.allSettled([
+    get('./guia.json').then(r=>r.json()).then(d=>{
+     const before=db.length
+     if(extendGuide(d)){
+      try{localStorage.setItem(guideKey,JSON.stringify(d))}catch{}
+      if(!quickBusy&&['welcome','explore'].includes(page))render()
+      msg((db.length-before)+' novidade(s) no guia de Manaus')
+     }
+     guideTime=dayKey()
+    }),
+    get('./index.html?versao=1').then(r=>r.text()).then(html=>{
+     const next=html.match(/<meta name="decide-release" content="([0-9.]+)"/)?.[1]
+     if(next&&next!==document.querySelector('meta[name="decide-release"]').content){
+      updateReady=true
+      $('refreshApp').hidden=false
+     }
+    })])
+  }finally{clearTimeout(stop);checking=null}
+ })()
+ return checking
+}
 function offline(){return typeof navigator!=='undefined'&&navigator.onLine===false}
 function iosInstall(){return typeof navigator!=='undefined'&&!navigator.standalone&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?b('Como instalar no iPhone ou iPad','iosInstall','install'):''}
 function quickInfo(){return '<small class="center">'+quickPool.length+' opções · '+(quickPool.length>db.length?'Guia local e Google Maps':'Somente guia local · Google indisponível')+'</small>'}
@@ -266,10 +320,17 @@ function quickMerge(rows){
  quickPool=db.slice()
  for(const p of quickExtra.values())if(!quickPool.some(r=>same(r,p)))quickPool.push(p)
 }
-async function quickStart(){
+async function quickStart(again=false){
  if(quickBusy)return
  quickBusy=true
- if(!quickLoaded&&!offline()){
+ const today=dayKey()
+ if(today!==poolDay){
+  poolDay=today;quickLoaded=false;quickExtra.clear();quickSeen.clear();retryAt=0
+  if(listDay!==today){liveRows=[];liveNext='';liveSeen=[];liveMessage=''}
+ }
+ const pending=dailySync()
+ if(pending)await Promise.race([pending,new Promise(resolve=>setTimeout(resolve,1200))])
+ if(!quickLoaded&&!offline()&&(Date.now()>=retryAt||liveRows.length&&!liveArea&&!liveTerm)){
   app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center" role="status">Buscando em Manaus…</h1><div class="grow"></div>'
   if(liveRows.length&&!liveArea&&!liveTerm)quickLoaded=true
   else try{
@@ -279,13 +340,14 @@ async function quickStart(){
     const d=await res.json()
     if(res.ok&&Array.isArray(d.places)&&d.places.length){
      const rows=d.places.filter(p=>p.id&&p.displayName?.text).map(p=>({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]}))
-     quickMerge(rows);quickLoaded=!!rows.length
+     quickMerge(rows);quickLoaded=!!rows.length;listDay=today
      if(!liveRows.length&&!liveBusy){liveRows=rows;liveNext=d.next||'';liveArea=liveTerm=liveMessage='';liveSeen=[]}
     }
    }finally{clearTimeout(timeout)}
   }catch{}
  }
- quickMerge(liveRows);quickBusy=false;quickDraw(false)
+ if(!quickLoaded&&!offline()&&Date.now()>=retryAt)retryAt=Date.now()+60000
+ quickMerge(liveRows);quickBusy=false;quickDraw(again)
 }
 function quickDraw(again){
  let options=quickPool.filter(r=>!quickSeen.has(r))
@@ -304,10 +366,10 @@ const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none')
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · 41 locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · '+db.length+' locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
 case 'google':tab='explore';html=googlePane();break
 case 'googleSpot':tab='explore';html=googleSpot();break
-case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os 41 do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
+case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os '+db.length+' do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
 case 'directory':tab='explore';html=head('Guia de Manaus')+b('Buscar no Google Maps','launchGoogle','secondary')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
 case 'passport':{const seen=visited();html=head('Passaporte de Manaus')+'<h1>'+seen.size+' bairros explorados</h1><p>Avalie um lugar depois da visita para ganhar o selo do bairro. Cada bairro vale um selo.</p><div class="stamps">'+[...new Set(db.map(x=>x.area))].sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||a.localeCompare(b,'pt-BR')).map(area=>'<div class="stamp '+(seen.has(area)?'earned':'')+'"><span class="coin">'+ico(seen.has(area)?'rank':'pin')+'</span><b>'+esc(area)+'</b>'+(seen.has(area)?'Conquistado':'A descobrir')+'</div>').join('')+'</div>'+primary('Descobrir outro bairro','newArea');break}
 case 'quickMap':tab='explore';html=googleSpot(quickPlace,true)+quickInfo();break
@@ -333,7 +395,7 @@ let btn=e.target.closest('button[data-a]');if(!btn)return
 let [a,x]=btn.dataset.a.split(':'),i=Number(x);modal.close()
 switch(a){
 case 'quick':return quickStart()
-case 'quickAgain':return quickDraw(true)
+case 'quickAgain':return quickStart(true)
 case 'iosInstall':return show('<h2>Leve o Decide Aí com você</h2><p>1. Abra esta página no Safari e toque em <b>Compartilhar</b>.</p><p>2. Escolha <b>Adicionar à Tela de Início</b>. Se precisar, procure em Mais.</p><p>3. Se aparecer <b>Abrir como App da Web</b>, mantenha ativado. Toque em <b>Adicionar</b>.</p><small>Abra o ícone uma vez com internet para preparar o guia offline.</small>')
 case 'close':return
 case 'tab':period=sort=0;go(x,true);return
@@ -342,12 +404,12 @@ case 'back':back();return
 case 'meal':case 'price':case 'dist':case 'list':S[a]=i;break
 case 'city':return go('directory')
 case 'reset':S.area=S.kind=query='';break
-case 'launchGoogle':if(!liveRows.length){liveArea=S.area;liveTerm=S.kind||query}return go('google')
+case 'launchGoogle':if(listDay!==dayKey()){liveRows=[];liveNext='';liveMessage=''}if(!liveRows.length){liveArea=S.area;liveTerm=S.kind||query}return go('google')
 case 'googleSearch':return googleSearch()
 case 'googleMore':return googleSearch(true)
 case 'googleOpen':liveIndex=i;liveSeen=[i];return go('googleSpot')
 case 'googlePick':return googlePick(false)
-case 'googleAgain':return googlePick(true)
+case 'googleAgain':if(listDay!==dayKey()){back();liveRows=[];liveNext='';googleRefresh();return googleSearch()}return googlePick(true)
 case 'pick':query='';return choose(matches())
 case 'again':return choose(pool,true)
 case 'pickSaved':return filtered().length?choose(filtered()):go('explore',true)
@@ -380,10 +442,18 @@ case 'data':return show('Apagar as avaliações, listas e preferências deste na
 case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
 }
 save();render()})
+try{extendGuide(JSON.parse(localStorage.getItem(guideKey)))}catch{}
 const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
 if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
 </script>
 <script type="module">
+$('refreshApp').onclick=()=>location.reload()
+const resume=()=>{if(!document.hidden)dailySync()}
+window.addEventListener('online',()=>dailySync(true))
+window.addEventListener('pageshow',resume)
+document.addEventListener('visibilitychange',resume)
+setInterval(resume,3600000)
+resume()
 if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>msg('Não foi possível preparar o acesso offline.'))
 }
