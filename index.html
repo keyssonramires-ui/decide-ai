@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Decide Aí">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="decide-release" content="20261223.2"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<meta name="decide-release" content="20261223.3"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
 <style>
 #refreshApp[hidden]{display:none!important}
 
@@ -180,7 +180,7 @@ main:has(.cityHero){gap:15px;padding-bottom:0}
 .roadTitle,.stopLabel,.stopOptions,.zoneItem,.zoneList summary,.venueOption{justify-content:space-between}
 .roadTitle h1{font-size:clamp(23px,7vw,29px)}
 .cityHero{background:linear-gradient(115deg,#381331 10%,#70203e 95%);color:#ffe5d7;padding:18px 19px 16px;border-radius:24px;position:relative;isolation:isolate;overflow:hidden;font-size:15px}
-.cityHero .skyManaus{position:absolute;right:0;bottom:21px;width:39%;height:auto;z-index:-1}
+.cityHero .skyManaus{position:absolute;right:2%;bottom:38px;width:37%;height:auto;max-height:107px;z-index:-1}
 .journeyTag,.roadMedals{font-weight:800;letter-spacing:1.1px;font-size:11px;text-transform:uppercase;color:#ac213f}
 .cityHero .journeyTag{color:#ffce94}
 .cityHero strong{font-size:38px;line-height:1.35;color:white;letter-spacing:-1.5px}
@@ -233,7 +233,7 @@ main:has(.cityHero){gap:15px;padding-bottom:0}
 .venueOption{padding:11px;background:#fff;border:1px solid #eededf}
 .quiet{color:#775569;font-size:14px}
 nav button{min-width:0;padding-inline:1px}
-@media(max-width:365px){nav small{font-size:10px}.roadEntry{padding:10px;gap:6px}.cityHero{padding:14px}.cityHero small,.roadMedals,.stopOptions button,.stopOptions .roadLink{font-size:11px}.cityHero .skyManaus{width:35%;bottom:33px}.nextStop{padding:7px 12px 4px}.journeyTag{font-size:10px}.roadLink.primary,.stopActions button{font-size:13px}.roadTitle .tool{font-size:12px}.roadTitle h1{font-size:22px}}
+@media(max-width:365px){nav small{font-size:10px}.roadEntry{padding:10px;gap:6px}.cityHero{padding:14px}.cityHero small,.roadMedals,.stopOptions button,.stopOptions .roadLink{font-size:11px}.cityHero .skyManaus{width:34%;bottom:36px}.nextStop{padding:7px 12px 4px}.journeyTag{font-size:10px}.roadLink.primary,.stopActions button{font-size:13px}.roadTitle .tool{font-size:12px}.roadTitle h1{font-size:22px}}
 
 
 </style>
@@ -541,7 +541,7 @@ function changeProfile(next){
   pool=[];undo=undefined;note=0;tags=[];period=0;query='';trail=[]
   clearTimeout(timer);$('toast').innerHTML=''
   if(modal.open)modal.close()
-  if(!['splash','welcome','explore','detail','result','directory','google','profile'].includes(page))page='profile'
+  if(!['splash','welcome','explore','detail','result','directory','google','profile','passport'].includes(page))page='profile'
  }
  if(changed||page==='profile')render()
 }
@@ -1035,7 +1035,9 @@ function stopNow(plan){
  return plan.route[0]
 }
 function stampLabel(d){
- if(d.pick&&S.fav[d.pick.id]?.type===2)return 'Na sua lista de desejos'
+ const web=webNow(d)
+ if(web?.places[web.index])return 'Zona '+d.zone
+ if(d.pick&&S.fav[d.pick.id]?.type===2)return 'Na sua lista Quero conhecer'
  if(d.pick&&S.fav[d.pick.id])return 'Entre seus favoritos'
  if(d.pick&&S.prefs.includes(d.pick.c))return 'Uma das suas cozinhas favoritas'
  if(d.name===S.journey?.start)return 'Seu ponto de partida'
@@ -1070,7 +1072,7 @@ function webNow(d){
 function restaurantBlock(d){
  const net=webNow(d),spot=net?.places?.[net.index]||d.pick
  const venue=spot?trailVenue(d,spot):
- '<p class="quiet">Encontre um restaurante em '+esc(d.name)+' e confirme o bairro no endereço antes de sair.</p>'
+ '<p class="quiet">Busque um restaurante neste bairro ou registre um lugar que você já visitou.</p>'
  return '<div class="stopBody" id="stopBody">'+venue+
  (net?.loading?'<p role="status" class="quiet">Buscando no bairro…</p>':net?.notice?'<small role="status">'+esc(net.notice)+'</small>':'')+
  (!spot&&!net?.loading?b('Buscar restaurantes','findStop:'+d.i,'primary'):'')+
@@ -1104,7 +1106,7 @@ function restartRoad(){
 function chooseVenue(d){
  const web=webNow(d),online=web?.places||[]
  const option=(r,i)=>b('<span><strong>'+esc(shortName(r))+'</strong><small>'+esc(r.address)+'</small></span>'+ico('arrow'),'setVenue:'+i,'venueOption')
- show('<h2>Onde comer em '+esc(d.name)+'?</h2>'+d.local.map(option).join('')+
+ show('<h2>Restaurantes · '+esc(d.name)+'</h2>'+d.local.map(option).join('')+
  (online.length?legalPlaces+online.map((r,i)=>option(r,d.local.length+i)+gAttribution(r)).join(''):'')+
  (web?.notice?'<small>'+esc(web.notice)+'</small>':'')+
  (!online.length?b('Buscar no Google Maps','findStop:'+d.i,'secondary'):'')+mapsLink(mapsByDistrict(d),'Ver no mapa ↗')+b('Visitei outro restaurante','blankVisit:'+d.i,'alink'))
@@ -1113,7 +1115,7 @@ async function findStop(d){
  const planSeed=planState().seed,token=++roadRequest
  const net=roadWeb={area:d.name,day:dayKey(),places:[],index:0,loading:true}
  function repaint(){
-  if(roadRequest===token&&page==='passport'&&stopNow(journeyPlan())?.name===d.name)render()
+  if(roadRequest===token&&page==='passport'&&stopNow(journeyPlan())?.name===d.name){render();if(!net.loading&&!modal.open)window.scrollTo(0,0)}
  }
  repaint()
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000)
@@ -1142,7 +1144,7 @@ async function findStop(d){
 function confirmVisit(d,restaurant='',warning=''){
  show('<span class="journeyTag">Registrar visita</span><h2>'+esc(d.name)+'</h2><label class="roadField">Qual restaurante você visitou?<input type="text" id="rdVisit" maxlength="150" placeholder="Nome do restaurante" value="'+esc(restaurant)+'"></label>'+
  (warning?'<small role="alert">'+warning+'</small>':'')+
- '<small>Confirme apenas se você já foi a esse restaurante em '+esc(d.name)+'.</small>'+b('Confirmar visita','saveVisit:'+d.i,'primary'))
+ '<small>Confira o bairro e o nome do restaurante antes de confirmar. Cada bairro vale um selo.</small>'+b('Confirmar visita','saveVisit:'+d.i,'primary'))
 }
 function earnedStop(d){
  const r=d.record
@@ -1182,7 +1184,7 @@ function roadAction(a,i){
    j.choices[d.name]=d.local[i].id
    if(web)web.index=-1
   }else if(web?.places[i-d.local.length])web.index=i-d.local.length
-  j.priority=d.name;save();render();break
+  j.priority=d.name;save();render();window.scrollTo(0,0);break
  case 'checkStop':confirmVisit(d,(web?.places[web.index]||d.pick)?.name);break
  case 'blankVisit':confirmVisit(d);break
  case 'saveVisit':{
@@ -1273,7 +1275,7 @@ case 'copyInvite':{const url=$('invite').value;const fallback=()=>{modal.showMod
 case 'nativeInvite':navigator.share({title:'Decide Aí',text:modal.querySelector('h2').textContent,url:$('invite').value}).catch(()=>{});return
 case 'wishlist':if(S.fav[current])return show('<h2>Já está na sua lista</h2>'+b('Ver salvos','tab:saved')+b('Remover','remove:'+current));S.fav[current]={type:2,time:Date.now()};msg('Salvo em Quero conhecer ♥');celebrate();break
 case 'newArea':{let places=db.filter(x=>!visited().has(restaurantDistrict(x)));return choose(places.length?places:db)}
-case 'rate':current=i;note=S.reviews[i]?.note||0;tags=[...(S.reviews[i]?.tags||[])];go('rate');current=i;break
+case 'rate':current=i;note=S.reviews[i]?.note||0;tags=[...(S.reviews[i]?.tags||[])];go('rate');return
 case 'tag':tags=toggle(tags,i);btn.classList.toggle('on');return
 case 'note':note=i;$('stars').innerHTML=stars();return
 case 'submit':{let first=!S.reviews[current],area=restaurantDistrict(item()),newStamp=area&&!visited().has(area);if(!note)return msg('Escolha uma nota de 1 a 5');S.reviews[current]={note,tags,text:$('comment').value.trim(),time:S.reviews[current]?.time||Date.now()};save();back();if(first)celebrate();msg(newStamp?'Novo selo · '+esc(area)+' · +10 pontos':first?'Visita avaliada · +10 pontos':'Avaliação atualizada');return}
@@ -1292,7 +1294,7 @@ case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
 save();render()})
 try{extendGuide(JSON.parse(localStorage.getItem(guideKey)))}catch{}
 const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
-if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{page='welcome';render()}
+if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{page=typeof location!=='undefined'&&location.hash==='#trilha'?'passport':'welcome';render()}
 </script>
 <script type="module">
 connectAccount().catch(()=>{})
@@ -1302,6 +1304,7 @@ const resume=()=>{if(!document.hidden){dayRefresh();dailySync()}}
 setInterval(()=>{if(!document.hidden)dayRefresh()},60000)
 window.addEventListener('online',()=>dailySync(true))
 window.addEventListener('pageshow',resume)
+window.addEventListener('hashchange',()=>{if(location.hash==='#trilha'){modal.close();go('passport',true)}})
 document.addEventListener('visibilitychange',resume)
 setInterval(resume,3600000)
 resume()
