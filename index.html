@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Decide Aí">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="decide-release" content="20261222.2"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<meta name="decide-release" content="20261222.3"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
 <style>
 #refreshApp[hidden]{display:none!important}
 
@@ -51,6 +51,26 @@ input,select,textarea{font-size:16px}button,a{touch-action:manipulation}nav butt
 .install{font-size:14px;color:#99243d;min-height:44px}
 @media(display-mode:standalone){.install{display:none}}
 @media(prefers-reduced-motion:no-preference){.logo.big{animation:entry .55s ease-out both}@keyframes entry{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}}
+
+#account-dialog{max-height:92dvh;padding:23px;overscroll-behavior:contain}
+#account-dialog[open]{display:grid;gap:13px}
+#account-dialog .ahead,.gentry,.aor{display:flex;align-items:center;gap:9px}
+#account-dialog .ahead{justify-content:space-between}
+#account-dialog h2{font-size:23px}
+.ahead button{font-size:25px;width:40px}
+.gentry{justify-content:center}
+.gentry svg{width:20px;height:20px}
+.aor{color:#79576b;font-size:13px}
+.aor:before,.aor:after{content:"";flex:1;border-top:1px solid #eadbe1}
+#account-dialog label{font-size:14px;font-weight:700}
+#account-dialog input{font-size:16px;margin-top:5px;font-weight:500}
+.alink,.accountEntry{color:#a11232;font-size:14px;font-weight:750}
+.alink.forgot{justify-self:end;margin:-9px 0}
+#account-dialog small{font-size:12px}
+.astatus{font-size:14px;font-weight:650;color:#971831;grid-row:2}
+.astatus:empty{display:none}
+.account{gap:8px}
+.accountEntry{align-self:center;margin:-9px 0}
 </style><style>
 body{background:radial-gradient(ellipse at top,#fff3ec,#eadce4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}main{gap:16px}#hunt{font-family:inherit}
 .postcard{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(125deg,#431837,#250e2a);color:white;box-shadow:0 12px 23px -16px #340b32}
@@ -82,9 +102,10 @@ main:has(.postcard){gap:12px}main:has(.postcard) header{font-size:14px}
 #toast{z-index:1010}
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 </style>
-<button hidden id="refreshApp" style="position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#30112f;color:white;border-radius:28px;padding:13px 20px;white-space:nowrap">Nova versão · Atualizar</button><main id="app"></main><dialog id="hunt" aria-label="Escolhendo restaurante"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<button hidden id="refreshApp" style="position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#30112f;color:white;border-radius:28px;padding:13px 20px;white-space:nowrap">Nova versão · Atualizar</button><main id="app"></main><dialog id="hunt" aria-label="Escolhendo restaurante"></dialog><dialog id="account-dialog" aria-labelledby="auth-title"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
-const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),key='decideai.manaus.2'
+const $=id=>document.getElementById(id),app=$('app'),modal=$('modal'),guestKey='decideai.manaus.2'
+let key=guestKey
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const icons={explore:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M16 8l-3 6-6 3 3-6Z',saved:'M12 21C-8 8 6-2 12 6c6-8 20 2 0 15Z',rank:'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6m-5 0h10',profile:'M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 22a9 8 0 0 1 18 0Z',pin:'M12 21C-12-3 36-3 12 21ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',back:'M15 4l-8 8 8 8',food:'M2 17h20M4 14a8 8 0 0 1 16 0ZM12 6V3M7 20q5 4 10 0',rate:'M12 17C-9-3 33-3 12 17ZM5 20Q12 25 19 20'}
 const ico=(k,c='currentColor',fill='none')=>'<svg viewBox="0 0 24 24" fill="'+fill+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
@@ -104,7 +125,8 @@ const selector=(key,label,values)=>'<select aria-label="'+label+'" data-key="'+k
 const filters=()=>selector('area','Todos os bairros',db.map(r=>r.area))+selector('kind','Todos os estilos',db.map(r=>cuis[r.c]))
 const cover=r=>'<div class="hero" id="photos">'+ico('pin')+'<strong>'+esc(r.area)+'</strong>'+link(maps(r),'Ver fotos no Google Maps ↗')+'</div>'
 function photos(){}
-let S={meal:1,dist:3,price:3,area:"",kind:"",fav:{},reviews:{},prefs:[],flags:[false,false,false],name:'Visitante',list:0},session=true
+const emptyProfile=()=>({meal:1,dist:3,price:3,area:"",kind:"",fav:{},reviews:{},prefs:[],flags:[false,false,false],name:'Visitante',list:0})
+let S=emptyProfile(),session=true
 try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{session=false}
 let current=0,page='splash',trail=[],pool=[],query='',sort=0,period=0,note=0,tags=[],timer,undo
 const item=()=>db[current]
@@ -360,13 +382,144 @@ function quickDraw(again){
  page=local?'quickLocal':'quickMap'
  render();window.scrollTo(0,0);revealChoice(options.length,again,local?'Guia de Manaus':'Google Maps')
 }
+// Autenticação opcional. Os dados do guia permanecem locais.
+const firebaseOptions = {
+  apiKey: 'AIzaSyAI_-VglJZ7z8EPTrujglvr9B61wqgfKis',
+  authDomain: 'decide-ai-manaus.firebaseapp.com',
+  projectId: 'decide-ai-manaus',
+  appId: '1:361258461841:web:19fa550f2b34c444efed30'
+}
+let user=null, auth=null, sdk=null, loadingAuth=null
+const accessLabel=()=>user?'Minha conta':'Entrar ou criar conta'
+function accountBox(){
+ return '<section class="account box stack"><strong>'+esc(user?.email||'Você está como visitante')+'</strong><small>Listas e avaliações ficam só neste navegador, separadas por perfil.</small>'+b(accessLabel(),'account','secondary')+'</section>'
+}
+function changeProfile(next){
+ const changed=(user?.uid||'')!==(next?.uid||'')
+ user=next
+ if(changed){
+  key=guestKey+(user?'.uid.'+user.uid:'')
+  S=emptyProfile()
+  if(user)S.name=user.displayName?.slice(0,24)||'Meu perfil'
+  session=true
+  try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{session=false}
+  pool=[];undo=undefined;note=0;tags=[];period=0;query='';trail=[]
+  clearTimeout(timer);$('toast').innerHTML=''
+  if(modal.open)modal.close()
+  if(!['splash','welcome','explore','detail','result','directory','google','profile'].includes(page))page='profile'
+ }
+ if(changed||page==='profile'||page==='welcome')render()
+}
+async function loadFirebase(){
+ const [core,lib]=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js')
+ ])
+ sdk=lib
+ auth=lib.getAuth(core.initializeApp(firebaseOptions))
+ auth.languageCode='pt-BR'
+ await auth.authStateReady()
+ lib.onAuthStateChanged(auth,changeProfile)
+ changeProfile(auth.currentUser)
+}
+function connectAccount(){
+ if(!loadingAuth)loadingAuth=loadFirebase().catch(err=>{loadingAuth=null;throw err})
+ return loadingAuth
+}
+function authError(err){
+ const errors={
+ 'auth/popup-closed-by-user':'A janela foi fechada. Você pode tentar novamente.',
+ 'auth/popup-blocked':'Permita pop-ups para entrar com o Google.',
+ 'auth/cancelled-popup-request':'Tente entrar novamente.',
+ 'auth/unauthorized-domain':'O login Google não está disponível neste endereço.',
+ 'auth/network-request-failed':'Sem conexão com o login. Confira a internet e tente novamente.',
+ 'auth/invalid-email':'Confira o endereço de e-mail.',
+ 'auth/weak-password':'Escolha uma senha mais forte, com pelo menos 8 caracteres.',
+ 'auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos e tente novamente.',
+ 'auth/email-already-in-use':'Não foi possível cadastrar. Tente entrar ou recuperar a senha.',
+ 'auth/account-exists-with-different-credential':'Entre com o método usado no cadastro.',
+ 'auth/user-disabled':'Acesso indisponível para esta conta.',
+ 'auth/invalid-credential':'Confira o e-mail e a senha ou recupere seu acesso.',
+ 'auth/wrong-password':'Confira o e-mail e a senha ou recupere seu acesso.',
+ 'auth/user-not-found':'Confira o e-mail e a senha ou recupere seu acesso.'
+ }
+ return errors[err?.code]||'Não foi possível acessar sua conta. Confira a conexão e tente novamente.'
+}
+const googleMark='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.94a5 5 0 0 1-2.2 3.31v2.76h3.56c2.09-1.93 3.3-4.77 3.3-8.08z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.3-2.67l-3.56-2.76c-.99.66-2.24 1.05-3.74 1.05a6.6 6.6 0 0 1-6.18-4.56H2.14v2.85A11 11 0 0 0 12 23z"/><path fill="#fbbc05" d="M5.82 14.06a6.62 6.62 0 0 1 0-4.12V7.09H2.14a11 11 0 0 0 0 9.82z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.16-3.16A10.65 10.65 0 0 0 12 1a11 11 0 0 0-9.86 6.09l3.68 2.85A6.6 6.6 0 0 1 12 5.38z"/></svg>'
+function accountDialog(mode='login',email='',notice=''){
+ const reg=mode==='new',reset=mode==='reset'
+ const title=user?'Minha conta':reg?'Criar conta':reset?'Recuperar senha':'Entrar no Decide Aí'
+ const btn=(action,text,css='alink')=>'<button type="button" class="'+css+'" data-account="'+action+'">'+text+'</button>'
+ const hint='<small>Favoritos e avaliações ficam neste navegador, separados por perfil. Não há sincronização entre aparelhos.</small>'
+ let content='<div class="ahead"><h2 id="auth-title">'+title+'</h2><button type="button" aria-label="Fechar" data-account="close">×</button></div>'
+ if(user){
+  content+='<strong>'+esc(user.email||user.displayName||'Conta conectada')+'</strong>'+hint
+  if(!user.emailVerified&&user.providerData.some(p=>p.providerId==='password'))content+=btn('verify','Enviar e-mail de verificação','secondary')
+  content+=btn('logout','Sair da conta','secondary')
+ }else{
+  if(!reset)content+=btn('google',googleMark+'Continuar com Google','secondary gentry')+'<div class="aor">ou use seu e-mail</div>'
+  else content+='<p>Digite seu e-mail para receber um link de redefinição de senha.</p>'
+  content+='<form class="stack"><label>E-mail<input type="email" required name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="voce@exemplo.com" value="'+esc(email)+'"></label>'
+  if(!reset)content+='<label>Senha<input type="password" name="password" autocomplete="'+(reg?'new':'current')+'-password" required '+(reg?'minlength="8" placeholder="Pelo menos 8 caracteres"':'placeholder="Sua senha"')+'></label>'
+  if(!reg&&!reset)content+=btn('reset','Esqueci minha senha','alink forgot')
+  content+='<button class="primary" type="submit">'+(reset?'Enviar link':reg?'Criar conta':'Entrar')+'</button></form>'
+  content+=reg||reset?btn('login','Voltar para entrar'):btn('new','Criar conta com e-mail')
+  content+=hint
+ }
+ content+='<p class="astatus" role="status">'+esc(notice)+'</p>'
+ const dialog=$('account-dialog')
+ dialog.innerHTML=content
+ if(!dialog.open)dialog.showModal()
+ const form=dialog.querySelector('form'),status=dialog.querySelector('.astatus')
+ const readEmail=()=>form?.elements.email.value.trim()||''
+ let busy=false
+ async function act(action){
+  if(busy)return
+  if(action==='close'){dialog.close();return}
+  if(['login','new','reset'].includes(action))return accountDialog(action,readEmail())
+  if(offline()&&action!=='logout'){status.textContent='Conecte-se à internet para acessar sua conta.';return}
+  busy=true
+  const controls=dialog.querySelectorAll('button:not([data-account="close"]),input')
+  const disable=v=>controls.forEach(el=>el.disabled=v)
+  disable(true)
+  status.textContent='Aguarde…'
+  try{
+   if(!auth||!loadingAuth)await connectAccount()
+   if(!dialog.open||!status.isConnected)return
+   if(action==='logout'){
+    await sdk.signOut(auth)
+    changeProfile(null);dialog.close();msg('Você está como visitante.');return
+   }
+   if(action==='verify'){
+    await sdk.sendEmailVerification(auth.currentUser)
+    status.textContent='Confira sua caixa de entrada para verificar o e-mail.';return
+   }
+   if(action==='submit'&&reset){
+    try{await sdk.sendPasswordResetEmail(auth,readEmail())}catch(e){if(e.code!=='auth/user-not-found')throw e}
+    if(dialog.open&&status.isConnected)accountDialog('login',readEmail(),'Se houver uma conta para este e-mail, você receberá um link. Confira também o spam.')
+    return
+   }
+   const cred=action==='google'?await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()):
+    await (reg?sdk.createUserWithEmailAndPassword:sdk.signInWithEmailAndPassword)(auth,readEmail(),form.elements.password.value)
+   changeProfile(cred.user)
+   if(status.isConnected)dialog.close()
+   msg(reg&&action!=='google'?'Conta criada. Acesse Minha conta para verificar seu e-mail.':'Você entrou no Decide Aí.')
+  }catch(err){status.textContent=authError(err)}
+  finally{busy=false;disable(false)}
+ }
+ dialog.onclick=e=>{const target=e.target.closest('[data-account]');if(target)act(target.dataset.account)}
+ if(form)form.onsubmit=e=>{e.preventDefault();act('submit')}
+ dialog.onclose=()=>{if(!dialog.open){dialog.innerHTML='';dialog.onclick=null}}
+ if(!offline())connectAccount().catch(()=>{if(status.isConnected)status.textContent='Não foi possível conectar. Confira sua internet e tente novamente.'})
+}
+
 function render(){
 app.classList.remove?.('reveal')
 const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none'),'fav:'+current,'','Salvar ou editar lista'),n=Object.keys(S.reviews).length
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · '+db.length+' locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+b(accessLabel(),'account','accountEntry')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · '+db.length+' locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
 case 'google':tab='explore';html=googlePane();break
 case 'googleSpot':tab='explore';html=googleSpot();break
 case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os '+db.length+' do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
@@ -378,7 +531,7 @@ let personal=S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' d
 html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary('Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção',page==='quickLocal'?'quickAgain':'again','secondary')+b('Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>'+(page==='quickLocal'?quickInfo():'');break}
 case 'saved':case 'reviews':{let saved=page==='saved';if(saved)tab='saved';html=(saved?'<h1>Salvos</h1>'+seg(types,S.list,'list'):head('Minhas avaliações'))+'<input id="search" placeholder="Buscar restaurante" aria-label="Buscar restaurante" value="'+esc(query)+'">'+b((sort?saved?'Ordem alfabética':'Maior nota':'Mais recentes')+' ⌄','sort','left')+'<div class="list" id="results">'+list()+'</div><div class="grow"></div>'+(saved?primary(filtered().length?'Decide entre os salvos':'Explorar restaurantes','pickSaved'):'');break}
 case 'rate':html=head('Avaliar visita')+'<h2>'+r.name+'</h2><h1>Como foi sua visita?</h1><div class="row stars" id="stars">'+stars()+'</div><h2>O que influenciou sua nota?</h2><div class="wrap">'+factors.map((v,i)=>b(v,'tag:'+i,'pill '+(tags.includes(i)?'on':''))).join('')+'</div><label>Comentário (opcional)<textarea id="comment" maxlength="500" placeholder="Conte como foi sua experiência">'+esc(S.reviews[current]?.text||'')+'</textarea></label><small>A avaliação fica neste dispositivo.</small>'+primary('Salvar avaliação','submit')+b('Agora não','back');break
-case 'profile':html='<h1>Perfil</h1>'+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
+case 'profile':html='<h1>Perfil</h1>'+accountBox()+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
 case 'prefs':html=head('Preferências')+'<h1>Quais cozinhas você curte?</h1><p>Escolha quantas quiser. Você ainda vai receber sugestões de outros estilos.</p>'+grid(cuis,['🐟','🍕','🍣','🍲','🌮','🧆','🍛','🍜','🥧'],draft,'pref',3)+b('Limpar seleção','clear')+primary('Salvar preferências','commit');break
 case 'privacy':html=head('Privacidade')+'<h1>Você escolhe o que compartilhar</h1>'+['Personalizar sugestões'].map(t=>'<label class="row line"><span><b>'+t+'</b><br><small>'+'Dar prioridade aos locais com notas 4 ou 5.'+'</small></span><input type="checkbox" data-flag="2" '+(S.flags[2]?'checked':'')+'></label>').join('')+row('Gerenciar meus dados','data')+row('Privacidade desta versão','policy');break
 case 'rank':{tab='rank';html='<h1>Meu progresso</h1>'+seg(['Este mês','Geral'],period,'period')+'<div class="box"><span class="score">'+counts()*10+' pontos</span><p>'+counts()+' avaliações</p></div>'+row('Minhas avaliações','go:reviews')+row('Conquistas','go:awards')+primary('Como ganhar pontos','points');break}
@@ -397,6 +550,7 @@ switch(a){
 case 'quick':return quickStart()
 case 'quickAgain':return quickStart(true)
 case 'iosInstall':return show('<h2>Leve o Decide Aí com você</h2><p>1. Abra esta página no Safari e toque em <b>Compartilhar</b>.</p><p>2. Escolha <b>Adicionar à Tela de Início</b>. Se precisar, procure em Mais.</p><p>3. Se aparecer <b>Abrir como App da Web</b>, mantenha ativado. Toque em <b>Adicionar</b>.</p><small>Abra o ícone uma vez com internet para preparar o guia offline.</small>')
+case 'account':return accountDialog()
 case 'close':return
 case 'tab':period=sort=0;go(x,true);return
 case 'go':draft=[...S.prefs];sort=0;go(x);return
@@ -437,8 +591,8 @@ case 'sort':sort=1-sort;break
 case 'points':return show('Cada restaurante avaliado pela primeira vez rende 10 pontos. Editar a nota não soma pontos.')
 case 'edit':return show('<label>Apelido<input id="nickname" maxlength="24" value="'+esc(S.name)+'"></label>'+primary('Salvar','rename'))
 case 'rename':S.name=$('nickname').value.trim()||'Visitante';break
-case 'policy':return show('O perfil, as escolhas e as avaliações ficam neste dispositivo. A localização não é armazenada. Os links de fotos e rotas abrem serviços externos. As avaliações e os favoritos são privados. As rotas enviam o endereço ao serviço escolhido. Só o restaurante é incluído no link do convite. A fonte usa Google Fonts. Os dados ficam neste navegador.')
-case 'data':return show('Apagar as avaliações, listas e preferências deste navegador?'+b('Apagar dados locais','erase','pill'))
+case 'policy':return show('O login é opcional. O Firebase Authentication do Google gerencia sua conta e a sessão de acesso. Ao sair, você volta ao perfil de visitante. Listas, avaliações, apelido e preferências são locais e ficam separados por perfil neste navegador. Sair não apaga esses dados. A localização não é armazenada. Os links de fotos e rotas abrem serviços externos. As avaliações e os favoritos são privados. As rotas enviam o endereço ao serviço escolhido. Só o restaurante é incluído no link do convite. A fonte usa Google Fonts. Os dados ficam neste navegador.')
+case 'data':return show('Apagar avaliações, listas e preferências apenas do perfil atual neste navegador? A conta de login continuará ativa.'+b('Apagar dados locais','erase','pill'))
 case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
 }
 save();render()})
@@ -447,6 +601,8 @@ const invited=typeof location==='undefined'?null:new URLSearchParams(location.se
 if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
 </script>
 <script type="module">
+connectAccount().catch(()=>{})
+window.addEventListener('online',()=>connectAccount().catch(()=>{}))
 $('refreshApp').onclick=()=>location.reload()
 const resume=()=>{if(!document.hidden)dailySync()}
 window.addEventListener('online',()=>dailySync(true))

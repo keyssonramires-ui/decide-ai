@@ -1,6 +1,6 @@
 const root=self.registration.scope
 const prefix='decide-ai-manaus-'
-const version=prefix+'20261222-2'
+const version=prefix+'20261222-3'
 const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
