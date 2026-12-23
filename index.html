@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Decide Aí">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="decide-release" content="20261222.3"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<meta name="decide-release" content="20261223.1"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
 <style>
 #refreshApp[hidden]{display:none!important}
 
@@ -71,6 +71,73 @@ input,select,textarea{font-size:16px}button,a{touch-action:manipulation}nav butt
 .astatus:empty{display:none}
 .account{gap:8px}
 .accountEntry{align-self:center;margin:-9px 0}
+
+main:has(.finder){gap:16px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:0}
+main:has(.finder) .grow,main:has(.finder)>.badge{display:none}
+.homeHead .logo{font-size:22px;gap:8px}.homeHead .logo svg{width:34px;height:34px}
+.enter,.tool,.frontLinks button,.origin,.submitFind,.decision .primary,.matchTotal,.findline,.foodRail,.discoverLink,.goPlace,.resultLine,.challenge{display:flex;align-items:center}
+.enter,.tool,.frontLinks button{color:#701e3f;font-size:13px;gap:5px;padding:0 3px}
+.enter{border:1px solid #eedbdd;border-radius:30px;padding:0 13px;background:white}
+.enter svg,.tool svg,.frontLinks svg{width:18px;height:18px}
+.finder{display:grid;gap:13px}
+.origin{font-size:12px;gap:4px;font-weight:750;color:#a51e3a;margin-bottom:-7px}
+.origin svg{width:15px;height:15px}
+.finder h1{font-size:clamp(26px,7.5vw,34px);letter-spacing:-1.45px}
+.findline{padding:5px 6px 5px 13px;border-radius:18px;border:1px solid #e9d4d4;background:white;box-shadow:0 4px 12px #65334308;gap:7px}
+.findline:focus-within{outline:2px solid #bd2444;outline-offset:2px}
+.findline svg{width:20px;color:#a32749}
+#finder{min-width:0;flex:1;outline:none;padding:3px 0;border:none;background:none;font:500 16px system-ui,sans-serif}
+#finder::placeholder{font-size:14px;color:#886578}
+.submitFind{background:#401832;color:white;padding:0 14px;font-size:13px;justify-content:center}
+.foodRail{justify-content:space-between;gap:6px}
+.foodRail button{display:grid;justify-items:center;gap:5px;flex:1;padding:4px 0;font-size:12px;line-height:1.25}
+.foodRail svg{width:clamp(38px,12vw,53px);height:auto;filter:drop-shadow(0 3px 3px #641e2d18)}
+.foodRail button[aria-pressed=true]{background:#ffe1df;box-shadow:inset 0 0 0 1.5px #d52a44;color:#9c1534}
+#discovery{display:flex;flex-direction:column;gap:15px;margin-top:-13px;flex:1;min-width:0}
+.findTools,.frontLinks,.matchTotal{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.findTools{margin-bottom:-10px}.tool{text-align:left}
+.tool:last-child{flex:none}.decision{text-align:center}.decision .primary{gap:10px;justify-content:center;border-radius:18px}
+.decision .alink{margin-top:6px}
+.today{margin-top:3px}
+.dailyHero{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;width:100%;text-align:left;border-radius:24px;color:#fff;padding:20px 19px;min-height:174px;background:radial-gradient(ellipse at 110% 12%,#994053 0%,transparent 62%),linear-gradient(125deg,#34122f,#521837)}
+.dailyHero:before,.dailyHero:after{content:"";position:absolute;right:-8%;width:49%;aspect-ratio:1;border-radius:50%;border:1px dashed #ffcca24d;z-index:-1}
+.dailyHero:after{width:58%;right:-12.5%;border-style:solid;border-color:#ffcca21a}
+.todayText{display:grid;gap:6px;width:63%;position:relative;z-index:1}
+.todayText strong{font-size:clamp(19px,5vw,23px);letter-spacing:-.6px;line-height:1.17;font-weight:800;text-wrap:balance}
+.todayTag{text-transform:uppercase;font-size:10px;color:#ffd693;font-weight:800;letter-spacing:1.8px}
+.todayText small{font-weight:500;font-size:12px;color:#ffe3db}
+.discoverLink{font-size:13px;font-weight:750;gap:5px;margin-top:5px}
+.discoverLink svg{width:17px;height:17px}
+.dailyHero>svg{position:absolute;right:-3%;width:39%;height:auto;filter:drop-shadow(-8px 13px 10px #24051565);transform:rotate(12deg)}
+.challenge{background:#fff0e6;padding:14px 13px;text-align:left;border-radius:18px;gap:10px;width:100%}
+.challenge strong,.challenge small,.goPlace strong,.goPlace small{display:block}
+.challenge strong{font-size:14px}.challenge small{font-size:12px;font-weight:500;line-height:1.4;margin-top:3px}
+.weekMedal,.pinspot{border-radius:50%;display:grid;place-items:center;width:38px;height:38px;background:#ffdbab;color:#81341f;flex:none}
+.steps{margin-left:auto;flex:none;font-size:11px;text-align:right}.steps span{display:flex;gap:3px;margin-top:5px}
+.steps i{width:14px;height:6px;background:#e2c8bf;border-radius:10px}.steps .done{background:#cc2642}
+.frontLinks{margin-top:-8px}.frontLinks button{color:#942443}
+.matchTotal{margin-bottom:-10px}.matchTotal h2{font-size:18px}
+.placeList{display:grid;gap:0;min-width:0}
+.resultLine{gap:9px;border-bottom:1px solid #eedddd;padding:8px 0}
+.goPlace{text-align:left;flex:1;gap:10px;padding:5px 0;min-width:0}
+.goPlace strong{line-height:1.3;font-size:15px}.goPlace small{font-size:12px;font-weight:500;margin-top:4px}
+.goPlace svg{width:41px;height:41px}.pinspot{background:#ffe1dd;color:#a5183e}.pinspot svg{width:20px}
+.plusPlace{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid #efd7d6;border-radius:50%;background:white;color:#b5233b}
+.plusPlace[aria-pressed=true]{background:#b5233b;color:white}
+.fine{font-size:12px;line-height:1.55}
+nav{position:sticky;bottom:0;z-index:4;background:#fff8f5f7;padding:9px 0 max(9px,env(safe-area-inset-bottom));gap:2px;box-shadow:0 -7px 12px #fff8f5}
+nav button{font-size:11px;color:#71516a;display:grid;justify-items:center;gap:4px}
+nav small{display:block;color:inherit;font-size:11px}
+nav svg{width:22px;height:22px}
+main:has(.finder) nav{margin-top:auto}
+#modal .stack{min-width:0}#modal button.left{flex:auto}
+#discovery:has(.placeList) .decision{position:sticky;top:0;z-index:2;background:#fff8f5f7;padding:5px 0 8px}
+#discovery .placeList{scroll-margin-top:115px}
+#discovery .placeList>small{padding-top:6px}
+@media(max-width:365px){.finder{gap:10px}.findline{padding-left:8px;gap:5px}.submitFind{padding:0 10px}.findline svg{width:16px}.challenge{padding:12px 9px}.weekMedal{display:none}.findline #finder::placeholder{font-size:12px}.enter{padding:0 9px}.dailyHero{padding:15px}.tool,.frontLinks button{font-size:12px}}
+@media(max-height:760px){main:has(.finder){gap:12px}.finder{gap:10px}.foodRail svg{width:39px}.dailyHero{min-height:145px;padding:15px}.challenge{padding:10px}#discovery{gap:12px}.homeHead .logo svg{width:30px;height:30px}}
+
+
 </style><style>
 body{background:radial-gradient(ellipse at top,#fff3ec,#eadce4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}main{gap:16px}#hunt{font-family:inherit}
 .postcard{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(125deg,#431837,#250e2a);color:white;box-shadow:0 12px 23px -16px #340b32}
@@ -129,14 +196,14 @@ const emptyProfile=()=>({meal:1,dist:3,price:3,area:"",kind:"",fav:{},reviews:{}
 let S=emptyProfile(),session=true
 try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{session=false}
 let current=0,page='splash',trail=[],pool=[],query='',sort=0,period=0,note=0,tags=[],timer,undo
-const item=()=>db[current]
+const item=()=>placeAt(current)||db[0]
 function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{session=false}}
 function msg(t){clearTimeout(timer);$('toast').innerHTML=t;timer=setTimeout(()=>$('toast').innerHTML='',4000)}
 const b=(t,a,c='',label='')=>'<button type="button" data-a="'+a+'" class="'+c+'" '+(label?'aria-label="'+esc(label)+'"':'')+'>'+t+'</button>'
 const primary=(t,a)=>b(t,a,'primary'),row=(t,a)=>b('<span>'+t+'</span><span>›</span>',a,'row line'),seg=(arr,n,a)=>'<div class="seg">'+arr.map((v,i)=>b(v,a+':'+i,i===n?'on':'')).join('')+'</div>'
 function head(t,extra=''){return '<header>'+b(ico('back'),'back','','Voltar')+t+(extra||'<span style="width:35px"></span>')+'</header>'}
 const tabs={explore:'Explorar',saved:'Salvos',rank:'Progresso',profile:'Perfil'}
-const nav=k=>'<nav>'+Object.keys(tabs).map(x=>b(ico(x)+(x===k?'<small>'+tabs[x]+'</small>':''),'tab:'+x,x===k?'on':'',tabs[x])).join('')+'</nav>'
+const nav=k=>'<nav>'+Object.keys(tabs).map(x=>b(ico(x)+'<small>'+tabs[x]+'</small>','tab:'+x,x===k?'on':'',tabs[x])).join('')+'</nav>'
 const grid=(names,art,sel,a,cols)=>'<div class="grid" style="grid-template-columns:repeat('+cols+',1fr)">'+names.map((v,i)=>b('<span class="tile">'+art[i]+'</span>'+v,a+':'+i,sel.includes(i)?'on':'')).join('')+'</div>'
 function show(html){modal.innerHTML='<div class="stack">'+html+b('Fechar','close')+'</div>';modal.showModal()}
 function go(p,reset=false){if(reset)trail=[];else trail.push([page,current]);page=p;query='';render();window.scrollTo(0,0)}
@@ -150,7 +217,7 @@ function revealChoice(count,again,hint){
  panel.className=''
  panel.innerHTML=logo()+'<section><div class="scanner" aria-hidden="true">'+map+'<i class="sweep"></i>'+ico('food')+'</div><div role="status"><span class="kicker">Manaus · '+count+(count===1?' opção':' opções')+'</span><h1 id="huntTitle">'+(again?'Mais uma surpresa…':'O que vai ser hoje?')+'</h1><p id="huntHint">Escolhendo entre as suas opções</p></div></section><button type="button" id="skip">Ver agora</button>'
  panel.showModal()
- const delay=again?680:1350
+ const delay=again?170:450
  const found=setTimeout(()=>{
   panel.className='found';
   $('huntTitle').textContent='Deu match!'
@@ -164,7 +231,7 @@ function revealChoice(count,again,hint){
   const title=app.querySelector('h1')
   if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
  }
- const end=setTimeout(finish,delay+570)
+ const end=setTimeout(finish,delay+260)
  $('skip').onclick=finish
  panel.oncancel=e=>{e.preventDefault();finish()}
 }
@@ -179,8 +246,8 @@ remaining=options.filter(r=>r.id!==next).map(r=>r.id)
 if(!again)trail.push([page,current]);current=next;page='result';render();window.scrollTo(0,0);revealChoice(options.length,again)}
 const types=['Todos','Favoritos','Quero conhecer'],factors=['Comida','Atendimento','Ambiente','Preço']
 const indicator=n=>Array.from({length:5},(_,i)=>ico('rate',i<n?'#c92539':'#a88e97',i<n?'#e53243':'none')).join('')+' '+n+' de 5'
-function filtered(){return db.filter(r=>r.name.toLowerCase().includes(query.toLowerCase())&&(page==='saved'?S.fav[r.id]&&(!S.list||S.fav[r.id].type===S.list):S.reviews[r.id])).sort((a,b)=>page==='saved'?(sort?a.name.localeCompare(b.name):S.fav[b.id].time-S.fav[a.id].time):(sort?S.reviews[b.id].note-S.reviews[a.id].note:S.reviews[b.id].time-S.reviews[a.id].time))}
-function list(){let a=filtered(),saved=page==='saved';return a.map(r=>'<div class="row line">'+b('<strong>'+esc(r.name)+'</strong><br>'+(saved?cuis[r.c]+' · '+r.area+'<br><small>'+types[S.fav[r.id].type]+'</small>':indicator(S.reviews[r.id].note)+'<br><small>'+new Date(S.reviews[r.id].time).toLocaleDateString('pt-BR')+' · '+esc(S.reviews[r.id].text)+'</small>'),'details:'+r.id,'left')+b(saved?'•••':'Editar',(saved?'fav:':'rate:')+r.id,'','Opções de '+r.name)+'</div>').join('')||'<div class="box">'+(query?'Nenhum resultado.':saved?'Salve um restaurante tocando no coração.':'Suas avaliações aparecerão aqui.')+'</div>'}
+function filtered(){return places().filter(r=>clean(r.name+' '+r.area).includes(clean(query))&&(page==='saved'?S.fav[r.id]&&(!S.list||S.fav[r.id].type===S.list):S.reviews[r.id])).sort((a,b)=>page==='saved'?(sort?a.name.localeCompare(b.name):S.fav[b.id].time-S.fav[a.id].time):(sort?S.reviews[b.id].note-S.reviews[a.id].note:S.reviews[b.id].time-S.reviews[a.id].time))}
+function list(){let a=filtered(),saved=page==='saved';return a.map(r=>'<div class="row line">'+b('<strong>'+esc(r.name)+'</strong><br>'+(saved?esc([r.id<0?'Adicionado por mim':cuis[r.c],r.area].filter(Boolean).join(' · '))+'<br><small>'+types[S.fav[r.id].type]+'</small>':indicator(S.reviews[r.id].note)+'<br><small>'+new Date(S.reviews[r.id].time).toLocaleDateString('pt-BR')+' · '+esc(S.reviews[r.id].text)+'</small>'),'details:'+r.id,'left')+b(saved?'•••':'Editar',(saved?'fav:':'rate:')+r.id,'','Opções de '+r.name)+'</div>').join('')||'<div class="box">'+(query?'Nenhum resultado.':saved?'Salve um restaurante tocando no coração.':'Suas avaliações aparecerão aqui.')+'</div>'}
 function counts(){return Object.values(S.reviews).filter(x=>period||new Date(x.time).toISOString().slice(0,7)===new Date().toISOString().slice(0,7)).length}
 const plateArt=[
 '<path d="M-61 -28H47V6Q47 50 -7 50T-61 6Z" fill="#fffbeb"/><path d="M47 -16Q92 -19 68 10L42 19" stroke="#fff9eb" stroke-width="12" fill="none"/><ellipse cx="-7" cy="-26" rx="54" ry="19" fill="#ddb28b"/><ellipse cx="-7" cy="-24" rx="47" ry="14" fill="#693026"/><path d="M-12 -22q-34 -14 -40 -3Q-32 -7 -12 -22M-4 -22q21 -14 36 -4Q15 -6 -4 -22" fill="#ffe8bc"/>',
@@ -192,6 +259,7 @@ const plateArt=[
 '<path d="M-40 -2L36 -71M-9 -2L67 -56" stroke="#b46b38" stroke-width="6" stroke-linecap="round"/><path d="M-60 1Q-60 -44 -32 -25T0 -23T32 -25T60 1" fill="#fcbb45" stroke="#e5822a" stroke-width="7"/><path d="M-68 -3Q-55 64 0 59T68 -3Z" fill="#d83f50"/><path d="M-60 10H60" stroke="#ffe3b0" stroke-width="6"/>'
 ]
 function flavor(r){
+ if(r.id<0||r.id>40)return [0,'Confirme o endereço e o horário antes de sair.']
  const id=r.id
  if(id<5||id>=27&&id<=29||id===37)return [0,'Que tal uma pausa sem pressa? Escolha algo para acompanhar o café e coloque a conversa em dia.']
  if(id<=8)return [1,'Pizza para dividir? Cada um escolhe um sabor e vocês descobrem juntos qual metade acaba primeiro.']
@@ -203,6 +271,7 @@ function flavor(r){
  return [6,'Explore a cozinha chinesa em boa companhia. Pergunte quais pratos combinam para pedir no centro da mesa.']
 }
 function poster(r){
+ if(r.id<0)return '<div class="hero">'+ico('pin')+'<strong>Adicionado por mim</strong>'+link(maps(r),'Localizar no Google Maps ↗')+'</div>'
  let art=flavor(r)[0]
  return '<div class="postcard"><span class="ticket">'+esc(cuis[r.c])+'</span><svg class="scene" aria-hidden="true" viewBox="0 0 400 225"><g transform="translate(204 110)"><circle r="152" fill="#ffffff08"/><circle r="124" fill="none" stroke="#ffffff24" stroke-dasharray="3 7"/><path d="M-168 -4h28m-14 -14v28M140 -51h24m-12 -12v24M-130 56h16m-8 -8v16" stroke="#ffb7a0" stroke-width="3" stroke-linecap="round"/><circle cy="6" r="93" fill="#18091a" opacity=".45"/><circle r="93" fill="#fff7e5"/><circle r="80" fill="#ffe2c3" stroke="#f4ccb1" stroke-width="2"/><g class="dish">'+plateArt[art]+'</g></g></svg><small>Ilustração</small><a href="'+esc(maps(r))+'" target="_blank" rel="noopener noreferrer">Ver fotos no Maps ↗</a></div>'
 }
@@ -218,6 +287,7 @@ function celebrate(){
  document.body.append(el);setTimeout(()=>el.remove(),1100)
 }
 function invitation(r){
+ if(r&&r.id<0)return show('<h2>'+esc(r.name)+'</h2>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+r.name+'? '+maps(r)),'Convidar pelo WhatsApp ↗'))
  const url=location.origin+location.pathname+(r?'?lugar='+r.id:'')
  const text=r?'Vamos conhecer '+r.name+' em '+r.area+'?':'Vamos escolher onde comer em Manaus?'
  show('<h2>'+esc(text)+'</h2><input readonly id="invite" aria-label="Link do convite" value="'+esc(url)+'">'+primary('Copiar link','copyInvite')+link('https://wa.me/?text='+encodeURIComponent(text+' '+url),'Enviar pelo WhatsApp ↗')+(navigator.share?b('Mais opções','nativeInvite'):''))
@@ -273,9 +343,9 @@ function googlePick(again){
  if(again)render();else go('googleSpot')
  revealChoice(choices.length,again,'Manaus · Google Maps')
 }
-function googleSpot(p=liveRows[liveIndex],mixed=false){
+function googleSpot(p=liveRows[liveIndex],mixed=false,standalone=false){
  const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address)+'&query_place_id='+encodeURIComponent(p.pid)
- return head('Sugestão em Manaus')+'<div class="hero">'+ico('pin')+link(mapsUrl,'Ver fotos e avaliações ↗')+'</div><span style="font:500 15px Arial;color:#454545">Google Maps</span><h1>'+esc(p.name)+'</h1><p>'+esc(p.address)+'</p>'+gAttribution(p)+'<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(p.address)+'&amp;destination_place_id='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener">Como chegar</a>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+p.name+'? '+mapsUrl),'Convidar pelo WhatsApp ↗')+(mixed||liveRows.length>1?b('Ver outra opção',mixed?'quickAgain':'googleAgain','secondary'):'')+legalPlaces
+ return head('Sugestão em Manaus')+'<div class="hero">'+ico('pin')+link(mapsUrl,'Ver fotos e avaliações ↗')+'</div><span style="font:500 15px Arial;color:#454545">Google Maps</span><h1>'+esc(p.name)+'</h1><p>'+esc(p.address)+'</p>'+gAttribution(p)+'<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(p.address)+'&amp;destination_place_id='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener">Como chegar</a>'+link('https://wa.me/?text='+encodeURIComponent('Vamos conhecer '+p.name+'? '+mapsUrl),'Convidar pelo WhatsApp ↗')+(!standalone&&(mixed||liveRows.length>1)?b('Ver outra opção',mixed?'quickAgain':'googleAgain','secondary'):'')+legalPlaces
 }
 
 
@@ -316,7 +386,7 @@ function dailySync(force=false){
      const before=db.length
      if(extendGuide(d)){
       try{localStorage.setItem(guideKey,JSON.stringify(d))}catch{}
-      if(!quickBusy&&['welcome','explore'].includes(page))render()
+      if(home())updateFind()
       msg((db.length-before)+' novidade(s) no guia de Manaus')
      }
      guideTime=dayKey()
@@ -334,33 +404,35 @@ function dailySync(force=false){
 }
 function offline(){return typeof navigator!=='undefined'&&navigator.onLine===false}
 function iosInstall(){return typeof navigator!=='undefined'&&!navigator.standalone&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?b('Como instalar no iPhone ou iPad','iosInstall','install'):''}
-function quickInfo(){return '<small class="center">'+quickPool.length+' opções · '+(quickPool.length>db.length?'Guia local e Google Maps':'Somente guia local · Google indisponível')+'</small>'}
+function quickInfo(){return '<small class="center">'+quickPool.length+' opções · '+(quickPool.length>places().length?'Guia local e Google Maps':'Guia local')+'</small>'}
 function quickMerge(rows){
  for(const p of rows)if(p.pid)quickExtra.set(p.pid,p)
  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
  const same=(a,b)=>a.pid&&b.pid?a.pid===b.pid:norm(a.name)===norm(b.name)&&norm(a.address.split(' - ')[0])===norm(b.address.split(' - ')[0])
- quickPool=db.slice()
+ quickPool=places()
  for(const p of quickExtra.values())if(!quickPool.some(r=>same(r,p)))quickPool.push(p)
 }
-async function quickStart(again=false){
- if(quickBusy)return
+async function quickStart(again=false,instant=false){
+ if(quickBusy){if(instant&&quickPool.length)quickDraw(again);return}
  quickBusy=true
+ const activeKey=key
  const today=dayKey()
  if(today!==poolDay){
   poolDay=today;quickLoaded=false;quickExtra.clear();quickSeen.clear();retryAt=0
   if(listDay!==today){liveRows=[];liveNext='';liveSeen=[];liveMessage=''}
  }
+ if(instant){quickMerge([]);quickDraw(again)}
  const pending=dailySync()
  if(pending)await Promise.race([pending,new Promise(resolve=>setTimeout(resolve,1200))])
  if(!quickLoaded&&!offline()&&(Date.now()>=retryAt||liveRows.length&&!liveArea&&!liveTerm)){
-  app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center" role="status">Buscando em Manaus…</h1><div class="grow"></div>'
+  if(!instant)app.innerHTML=logo()+'<p role="status">Buscando em Manaus…</p>'
   if(liveRows.length&&!liveArea&&!liveTerm)quickLoaded=true
   else try{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8500)
    try{
     const res=await fetch(placesEndpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal})
     const d=await res.json()
-    if(res.ok&&Array.isArray(d.places)&&d.places.length){
+    if(activeKey===key&&res.ok&&Array.isArray(d.places)&&d.places.length){
      const rows=d.places.filter(p=>p.id&&p.displayName?.text).map(p=>({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:p.attributions||[]}))
      quickMerge(rows);quickLoaded=!!rows.length;listDay=today
      if(!liveRows.length&&!liveBusy){liveRows=rows;liveNext=d.next||'';liveArea=liveTerm=liveMessage='';liveSeen=[]}
@@ -369,7 +441,7 @@ async function quickStart(again=false){
   }catch{}
  }
  if(!quickLoaded&&!offline()&&Date.now()>=retryAt)retryAt=Date.now()+60000
- quickMerge(liveRows);quickBusy=false;quickDraw(again)
+ quickMerge(liveRows);quickBusy=false;if(!instant&&activeKey===key)quickDraw(again)
 }
 function quickDraw(again){
  let options=quickPool.filter(r=>!quickSeen.has(r))
@@ -402,13 +474,14 @@ function changeProfile(next){
   S=emptyProfile()
   if(user)S.name=user.displayName?.slice(0,24)||'Meu perfil'
   session=true
+  resetDiscovery()
   try{Object.assign(S,JSON.parse(localStorage.getItem(key)))}catch{session=false}
   pool=[];undo=undefined;note=0;tags=[];period=0;query='';trail=[]
   clearTimeout(timer);$('toast').innerHTML=''
   if(modal.open)modal.close()
   if(!['splash','welcome','explore','detail','result','directory','google','profile'].includes(page))page='profile'
  }
- if(changed||page==='profile'||page==='welcome')render()
+ if(changed||page==='profile')render()
 }
 async function loadFirebase(){
  const [core,lib]=await Promise.all([
@@ -474,8 +547,8 @@ function accountDialog(mode='login',email='',notice=''){
  const readEmail=()=>form?.elements.email.value.trim()||''
  let busy=false
  async function act(action){
-  if(busy)return
   if(action==='close'){dialog.close();return}
+  if(busy)return
   if(['login','new','reset'].includes(action))return accountDialog(action,readEmail())
   if(offline()&&action!=='logout'){status.textContent='Conecte-se à internet para acessar sua conta.';return}
   busy=true
@@ -513,48 +586,326 @@ function accountDialog(mode='login',email='',notice=''){
  if(!offline())connectAccount().catch(()=>{if(status.isConnected)status.textContent='Não foi possível conectar. Confira sua internet e tente novamente.'})
 }
 
+// Busca, seleção e descoberta — dados pessoais ficam no perfil local.
+Object.assign(icons,{
+ lens:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+ plus:'M5 12h14M12 5v14', tick:'M4 12l5 5L20 6',
+ arrow:'M3 12h17m-6-6 6 6-6 6',
+ mix:'M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.4 0 2.6-1.2 3.6-2.8M14 8c1-1.2 2-2 4-2h3m-3-3 3 3-3 3',
+ sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0'
+})
+const dishes=['Café','Pizza','Sushi','Burger','Peixe']
+const words=['cafe cafeteria padaria pao brunch','pizza pizzaria','sushi temaki japones japonesa','hamburguer hamburgueria hambúrguer burger sanduiche','peixe peixaria regional tambaqui','arabe mexicano','chines chinesa']
+const clean=s=>normalize(String(s)).replace(/[^a-z0-9]+/g,' ').trim()
+const mine=()=>Object.values(S.mine||{})
+const placeAt=id=>id<0?S.mine?.[id]:db[id]
+const places=()=>[...mine(),...db]
+const shortName=r=>r.name.split(' | ')[0]
+const home=()=>page==='welcome'||page==='explore'
+const ident=r=>r.id!=null?'loc'+r.id:'map'+r.pid
+let term='',mealFilter=-1,neighborhood='',kindFilter='',showAll=false,limitRows=5
+let selected=[],shown=[],round=[],drawn=[],candidate=null,netId=0,searching=false,remote=[],moreToken='',networkNote='',requested=false
+let homeY=0,openDay=''
+function clearRemote(){
+ netId++;remote=[];moreToken='';networkNote='';requested=false;searching=false;limitRows=5
+}
+function resetFind(){
+ term=neighborhood=kindFilter='';mealFilter=-1;showAll=false;clearRemote()
+}
+function resetDiscovery(){
+ resetFind();selected=[];shown=[];round=[];drawn=[];candidate=null;homeY=0
+ quickSeen.clear();quickPool=[];quickExtra.clear();quickLoaded=false;quickPlace=null
+ liveRows=[];liveArea=liveTerm=liveNext=liveMessage=''
+ if(current<0){current=0;page='welcome'}
+}
+function searchLocal(){
+ const tokens=clean(term).split(' ').filter(w=>!['do','da','no','na','em','de','e','restaurante','restaurantes'].includes(w))
+ return places().filter(r=>{
+  if(neighborhood&&r.area!==neighborhood||kindFilter&&cuis[r.c]!==kindFilter||mealFilter>=0&&!r.m.includes(String(mealFilter)))return false
+  const art=r.id>=0&&r.id<=40?flavor(r)[0]:-1
+  const tags=art===5?(r.c===5?'arabe shawarma':'mexicano mexicana taco'):words[art]||''
+  const text=clean([r.name,r.address,r.area,cuis[r.c],tags,...meals.filter((v,i)=>r.m.includes(String(i)))].join(' '))
+  return tokens.every(t=>text.includes(t)||(t.length>4&&t.endsWith('s')&&text.includes(t.slice(0,-1))))
+ }).sort((a,b)=>{
+  const score=r=>(clean(r.name).startsWith(clean(term))?10:0)+(S.fav[r.id]?2:0)+(S.prefs.includes(r.c)?1:0)
+  return score(b)-score(a)||a.name.localeCompare(b.name,'pt-BR')
+ })
+}
+function artPlate(r){
+ const art=typeof r==='number'?r:flavor(r)[0]
+ return '<svg aria-hidden="true" viewBox="-100 -100 200 200"><circle r="99" fill="#fffaf1"/><circle r="85" stroke="#efcca2" stroke-width="3" fill="#ffe6ca"/>'+plateArt[art]+'</svg>'
+}
+function dailyPick(date=dayKey()){
+ return db[(Math.floor(Date.parse(date)/86400000)*17+4)%Math.min(41,db.length)]
+}
+function weekData(today=dayKey()){
+ const ms=Date.parse(today),monday=ms-((new Date(ms).getUTCDay()+6)%7)*86400000
+ const start=new Date(monday).toISOString().slice(0,10)
+ const days=S.discover?.start===start?S.discover.days:[]
+ return {start,days,done:days.includes(today),earned:(S.stamps||[]).includes(start)}
+}
+function openDaily(){
+ const now=dayKey(),w=weekData(now)
+ if(!w.done){
+  S.discover={start:w.start,days:[...w.days,now]}
+  if(w.days.length===2&&!w.earned){S.stamps=[...(S.stamps||[]),w.start];celebrate();msg('Selo da semana conquistado!')}
+  save()
+ }
+ openLocal(dailyPick(now).id)
+}
+function weekly(){
+ const w=weekData(),n=Math.min(w.days.length,3)
+ const title=w.earned?'Selo da semana conquistado!':'Desafio da semana'
+ const desc=w.earned?'Nova rodada na segunda-feira.':w.done?'Dica de hoje vista. Amanhã tem outra!':'Abra a dica em 3 dias da semana e ganhe um selo.'
+ return b('<span class="weekMedal">'+ico('rank')+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="steps"><b>'+n+'/3 dias</b><span>'+[0,1,2].map(i=>'<i class="'+(i<n?'done':'')+'"></i>').join('')+'</span></span>','challenge','challenge')
+}
+function frontPage(){
+ const r=dailyPick()
+ return '<div class="today">'+b('<span class="todayText"><span class="todayTag">Dica do dia</span><strong>'+esc(shortName(r))+'</strong><small>'+esc(r.area)+' · '+cuis[r.c]+'</small><span class="discoverLink">Ver lugar '+ico('arrow')+'</span></span>'+artPlate(r),'today','dailyHero')+'</div>'+weekly()+
+ '<div class="frontLinks">'+b('Ver todos os lugares','showGuide')+b('Compartilhar app','inviteApp')+'</div>'+iosInstall()
+}
+function landing(){
+ openDay=dayKey()
+ const cats=dishes.map((t,i)=>'<button type="button" data-a="dish:'+i+'" aria-pressed="'+(term===t)+'">'+artPlate(i)+'<span>'+t+'</span></button>').join('')
+ return '<header class="homeHead">'+logo()+b(ico('profile')+' '+(user?'Minha conta':'Entrar'),'account','enter',accessLabel())+'</header>'+
+ '<section class="finder"><div class="origin">'+ico('pin')+' Manaus</div><h1>Onde comer hoje?</h1>'+
+ '<form id="finderForm" role="search"><div class="findline">'+ico('lens')+'<input id="finder" type="search" enterkeyhint="search" maxlength="70" autocomplete="off" aria-label="Buscar por nome, comida ou bairro" placeholder="Nome, comida ou bairro" value="'+esc(term)+'"><button class="submitFind" aria-label="Buscar no Google Maps" type="submit">Buscar</button></div></form>'+
+ '<div class="foodRail">'+cats+'</div></section><div id="discovery">'+discovery()+'</div>'
+}
+function filterBar(){
+ const filters=[mealFilter>=0?meals[mealFilter]:'',neighborhood,kindFilter].filter(Boolean)
+ return '<div class="findTools">'+b(ico('sliders')+' '+(filters.length?esc(filters.join(' · ')):'Filtros'),'openFilters','tool')+
+ (term||filters.length||showAll||requested?b('Limpar busca','clearFind','tool'):b(ico('plus')+' Adicionar lugar','addOwn','tool'))+'</div>'
+}
+function openFilters(){
+ const select=(id,name,vals,value)=>'<label>'+name+'<select id="'+id+'"><option value="">Qualquer opção</option>'+[...new Set(vals)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(t=>'<option '+(value===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+ show('<h2>Filtrar o guia</h2><label>Refeição<select id="fMeal"><option value="-1">Qualquer horário</option>'+meals.map((m,i)=>'<option value="'+i+'" '+(i===mealFilter?'selected':'')+'>'+m+'</option>').join('')+'</select></label>'+select('fArea','Bairro',places().map(r=>r.area),neighborhood)+select('fCuisine','Cozinha',db.map(r=>cuis[r.c]),kindFilter)+primary('Mostrar lugares','applyFilters')+b('Limpar filtros','clearFilters','alink'))
+}
+function decisionButton(n){
+ const action=selected.length?'drawSelection':n?'drawResults':'instant'
+ const label=selected.length===1?'Ver minha escolha':selected.length?'Decide entre '+selected.length+' lugares':n===1?'Ver esse lugar':'Decide aí por mim'
+ return '<div class="decision">'+primary(ico('mix')+' '+label,action)+(selected.length?b('Minha seleção ('+selected.length+')','seeSelection','alink'):'')+'</div>'
+}
+function resultLine(r,index){
+ const active=selected.some(x=>ident(x)===ident(r))
+ const via=r.id==null
+ const info=via?r.address:[r.id<0?'Adicionado por mim':cuis[r.c],r.area].filter(Boolean).join(' · ')
+ return '<div class="resultLine">'+b((via||r.id<0?'<span class="pinspot">'+ico('pin')+'</span>':artPlate(r))+'<span><strong>'+esc(shortName(r))+'</strong><small>'+esc(info)+'</small></span>','seePlace:'+index,'goPlace')+
+ '<button type="button" class="plusPlace" aria-pressed="'+active+'" aria-label="'+(active?'Retirar da seleção ':'Adicionar à seleção ')+esc(r.name+' · '+(r.area||r.address))+'" data-a="selectPlace:'+index+'">'+ico(active?'tick':'plus')+'</button></div>'+(via?gAttribution(r):'')
+}
+function sameSpot(a,b){
+ return a.pid&&b.pid?a.pid===b.pid:clean(shortName(a))===clean(shortName(b))&&clean(a.address.split(' - ')[0])===clean(b.address.split(' - ')[0])
+}
+function discovery(){
+ const isSearch=!!(term.trim()||mealFilter>=0||neighborhood||kindFilter||showAll||requested)
+ if(!isSearch){shown=[];return filterBar()+decisionButton(0)+frontPage()}
+ const local=searchLocal(),online=remote.filter(p=>!local.some(r=>sameSpot(r,p)))
+ shown=[...local,...online]
+ const mapsAction=offline()?'<small>Sem internet. A busca no guia continua funcionando.</small>':
+ searching?'<p role="status">Buscando no Google Maps…</p>':
+ requested&&!networkNote&&remote.length?(moreToken?b('Mais do Google Maps','moreOnline','secondary'):''):b(requested?'Tentar novamente no Google Maps':'Buscar mais no Google Maps','webSearch','secondary')
+ return filterBar()+(shown.length||selected.length?decisionButton(shown.length):'')+
+ '<div class="matchTotal"><h2 role="status">'+(shown.length===1?'1 lugar':shown.length+' lugares')+'</h2>'+b(ico('plus')+' Adicionar lugar','addOwn','tool')+'</div>'+
+ (shown.length?'<small>Toque em + para decidir só entre os escolhidos.</small>':searching?'':'<p>Nenhum lugar encontrado. Tente outro nome ou adicione o seu.</p>')+
+ (local.length?'<section class="placeList">'+local.slice(0,limitRows).map(resultLine).join('')+(local.length>limitRows?b('Ver mais do guia ('+(local.length-limitRows)+')','showMore','alink'):'')+'</section>':'')+
+ (online.length?'<section id="mapGroup" class="placeList">'+legalPlaces+online.map((r,i)=>resultLine(r,i+local.length)).join('')+'</section>':'')+
+ (networkNote?'<small role="status">'+esc(networkNote)+'</small>':'')+mapsAction+
+ '<small class="fine">O botão Buscar consulta o Google Maps com o texto da busca e os filtros. Sua localização não é usada.</small>'
+}
+function updateFind(){
+ if(!home())return
+ const target=$('discovery')
+ if(target)target.innerHTML=discovery()
+ app.querySelectorAll?.('.foodRail button').forEach((b,i)=>b.setAttribute('aria-pressed',String(term===dishes[i])))
+}
+function syncInput(){
+ if($('finder'))$('finder').value=term
+ updateFind()
+}
+function selectItem(r){
+ if(!r)return
+ const i=selected.findIndex(x=>ident(x)===ident(r))
+ if(i<0)selected.push(r);else selected.splice(i,1)
+ updateFind()
+}
+function basket(){
+ show('<h2>Minha seleção</h2>'+selected.map((r,i)=>b('<span>'+esc(shortName(r))+'<br><small>'+esc(r.area||r.address)+'</small></span> ×','dropPick:'+i,'row line left','Retirar '+r.name)).join('')+
+ primary(selected.length>1?'Decide entre estes lugares':'Ver minha escolha','drawSelection')+b('Limpar seleção','clearSelection','alink'))
+}
+function addDialog(){
+ show('<h2>Adicionar lugar</h2><form id="addForm" class="stack"><label>Restaurante<input required id="ownName" maxlength="85" placeholder="Nome do lugar" value="'+esc(term.trim())+'"></label><label>Bairro ou endereço (opcional)<input id="ownArea" maxlength="120" placeholder="Em Manaus" value="'+esc(neighborhood)+'"></label><small>Entra na seleção de agora e em Salvos neste navegador. Só você vê.</small><button class="primary" type="submit">Adicionar à seleção</button></form>')
+}
+function addPlace(name,address){
+ name=name.trim();address=address.trim()
+ if(!clean(name)){const el=$('ownName');el?.setCustomValidity?.('Informe o nome do lugar.');el?.reportValidity?.();return false}
+ const existing=places().filter(r=>clean(shortName(r))===clean(name)&&(!address||clean(r.address).includes(clean(address))))
+ if(existing.length>1){modal.close();resetFind();term=name;syncInput();msg('Escolha a unidade na lista.');return false}
+ let r=existing[0]
+ if(!r){
+  const id=Math.min(0,...mine().map(r=>r.id),Number(S.lastOwn)||0)-1
+  S.lastOwn=id
+  r={id,name,address:address||'Manaus',area:address,c:-1,m:'',pid:''}
+  S.mine??={};S.mine[id]=r
+ }
+ if(!S.fav[r.id])S.fav[r.id]={type:2,time:Date.now()}
+ if(!selected.some(x=>ident(x)===ident(r)))selected.push(r)
+ modal.close();save();resetFind();syncInput();msg('Na seleção e em Salvos.');return true
+}
+function openLocal(id){
+ if(home())homeY=window.scrollY||0
+ trail.push([page,current]);current=id;page='detail';render();window.scrollTo(0,0)
+}
+function startRound(rows,only=false){
+ if(!rows.length)return
+ homeY=window.scrollY||0
+ round=rows.slice();drawn=[];trail.push([page,current])
+ drawNext(only)
+}
+function drawNext(only=false){
+ let available=round.filter(r=>!drawn.includes(ident(r)))
+ if(!available.length){drawn=[];available=round.filter(r=>r!==candidate||round.length===1)}
+ const weighted=available.flatMap(r=>Array(1+(S.prefs.includes(r.c)?2:0)+(S.flags[2]&&S.reviews[r.id]?.note>=4?2:0)).fill(r))
+ candidate=weighted[Math.floor(Math.random()*weighted.length)]
+ drawn.push(ident(candidate));if(candidate.id!=null)current=candidate.id
+ page='picked';render();window.scrollTo(0,0)
+ if(!only&&round.length>1)revealChoice(available.length,drawn.length>1,candidate.area||'Manaus')
+}
+function picked(){
+ const r=candidate,more=round.length>1
+ const next=more?b('Ver outra opção','nextPick','secondary'):b('Voltar à busca','back','secondary')
+ if(r.id==null)return googleSpot(r,false,true)+next
+ return head('Que tal este lugar?',b(ico('saved','#c92539',S.fav[r.id]?'#c92539':'none'),'fav:'+r.id,'','Salvar ou editar lista'))+poster(r)+
+ '<div class="spot"><span class="kicker">'+esc(r.area||'Manaus')+'</span><h1>'+esc(shortName(r))+'</h1><p class="taste">'+esc(r.address)+'</p></div>'+
+ primary(r.id<0?'Localizar no Maps':'Como chegar','route')+next+
+ '<div class="duo">'+b('Convidar alguém','share')+b(S.fav[r.id]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+
+ (r.id>=0?b('Detalhes e avaliação ›','details:'+r.id):'')+
+ '<small class="center">'+(more?round.length+' lugares na rodada · ':'')+'Confira horários e preços no Maps.</small>'
+}
+
+async function findOnline(more=false){
+ if(offline())return msg('Sem conexão. A busca local continua disponível.')
+ if(searching||more&&!moreToken)return
+ if(requested&&!more&&!networkNote&&remote.length){$('mapGroup')?.scrollIntoView?.({block:'center'});return}
+ const id=++netId
+ requested=true;searching=true;networkNote='';updateFind()
+ const url=new URL(placesEndpoint)
+ if(more)url.searchParams.set('next',moreToken)
+ else{
+  const area=neighborhood||[...new Set(db.map(r=>r.area))].sort((a,b)=>b.length-a.length).find(a=>(' '+clean(term)+' ').includes(' '+clean(a)+' '))||''
+  const tidy=s=>s.replace(/&/g,' e ').replace(/[^A-Za-zÀ-ÿ .'-]/g,' ').replace(/\s+/g,' ').trim()
+  const text=clean(term).replace(clean(area),'').replace(/\b(em|na|no)\s*$/,'').trim()
+  const kind=tidy([text,kindFilter,mealFilter>=0?meals[mealFilter]:''].join(' '))
+  if(kind.length>32||text&& !kind){
+   networkNote='Para pesquisar no Maps, use um nome mais curto, com letras.';searching=false;updateFind();return
+  }
+  url.searchParams.set('kind',kind);url.searchParams.set('area',area.slice(0,50))
+ }
+ const ctrl=new AbortController(),timerId=setTimeout(()=>ctrl.abort(),12000)
+ try{
+  const res=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal})
+  const data=await res.json()
+  if(id!==netId)return
+  if(data.error==='LIMIT'){networkNote='Limite diário do Maps atingido. O guia continua disponível.';return}
+  if(data.error==='EXPIRED'){moreToken='';networkNote='A página expirou. Faça uma nova busca.';return}
+  if(!res.ok||!Array.isArray(data.places))throw Error()
+  if(!more)remote=[]
+  for(const p of data.places){
+   if(!p.id||typeof p.displayName?.text!=='string'||remote.some(x=>p.id===x.pid))continue
+   remote.push({pid:p.id,name:p.displayName.text,address:p.formattedAddress||'Manaus, AM',attributions:Array.isArray(p.attributions)?p.attributions:[]})
+  }
+  moreToken=data.next||''
+  if(!remote.length)networkNote='O Google Maps não encontrou outros lugares. Tente outro nome.'
+  else if(!remote.some(p=>!searchLocal().some(r=>sameSpot(r,p))))networkNote='Os lugares encontrados já estão no guia.'
+ }catch{if(id===netId)networkNote='O Maps não respondeu. Você pode tentar novamente ou adicionar o lugar pelo nome.'}
+ finally{clearTimeout(timerId);if(id===netId){searching=false;updateFind();if(home()&&!more&&remote.length&&document.activeElement?.id!=='finder')$('mapGroup')?.scrollIntoView?.({block:'nearest'})}}
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id==='finderForm'){e.preventDefault();$('finder').blur();findOnline()}
+ if(e.target.id==='addForm'){e.preventDefault();addPlace($('ownName').value,$('ownArea').value)}
+})
+function finderAction(a,i){
+ switch(a){
+ case 'clearFind':resetFind();syncInput();$('finder').focus?.();break
+ case 'dish':term=term===dishes[i]?'':dishes[i];clearRemote();syncInput();break
+ case 'openFilters':openFilters();break
+ case 'applyFilters':mealFilter=Number($('fMeal').value);neighborhood=$('fArea').value;kindFilter=$('fCuisine').value;clearRemote();updateFind();break
+ case 'clearFilters':mealFilter=-1;neighborhood=kindFilter='';clearRemote();updateFind();break
+ case 'showGuide':showAll=true;updateFind();break
+ case 'showMore':limitRows+=10;updateFind();break
+ case 'webSearch':findOnline();break
+ case 'moreOnline':findOnline(true);break
+ case 'selectPlace':selectItem(shown[i]);break
+ case 'seeSelection':basket();break
+ case 'dropPick':selectItem(selected[i]);if(selected.length)basket();break
+ case 'clearSelection':selected=[];updateFind();break
+ case 'addOwn':addDialog();break
+ case 'drawSelection':startRound(selected);break
+ case 'drawResults':startRound(shown);break
+ case 'seePlace':if(shown[i].id!=null)openLocal(shown[i].id);else startRound([shown[i]],true);break
+ case 'nextPick':drawNext();break
+ case 'instant':quickStart(false,true);break
+ case 'today':openDaily();break
+ case 'challenge':{
+  const w=weekData(),n=(S.stamps||[]).length
+  show('<h2>Desafio da semana</h2><p>Abra a dica do dia em três dias diferentes, de segunda a domingo, para ganhar um selo. Cada dia conta uma vez, pelo horário de Manaus.</p><b>'+Math.min(w.days.length,3)+' de 3 dias · '+n+(n===1?' selo conquistado':' selos conquistados')+'</b>'+primary(w.done?'Rever a dica de hoje':'Abrir a dica de hoje','today'));break
+ }
+ default:return false
+ }
+ return true
+}
+function dayRefresh(){
+ if(openDay&&openDay!==dayKey()){
+  clearRemote();selected=selected.filter(r=>r.id!=null)
+  if(home())render()
+ }
+}
+
+
+
 function render(){
 app.classList.remove?.('reveal')
 const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none'),'fav:'+current,'','Salvar ou editar lista'),n=Object.keys(S.reviews).length
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+b(accessLabel(),'account','accountEntry')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · '+db.length+' locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
+case 'welcome':case 'explore':tab='explore';html=landing();break
+case 'picked':tab='explore';html=picked();break
 case 'google':tab='explore';html=googlePane();break
 case 'googleSpot':tab='explore';html=googleSpot();break
-case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os '+db.length+' do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
+
 case 'directory':tab='explore';html=head('Guia de Manaus')+b('Buscar no Google Maps','launchGoogle','secondary')+'<input id="search" aria-label="Buscar" placeholder="Nome, cozinha ou bairro" value="'+esc(query)+'">'+filters()+b('Limpar filtros','reset')+'<small>Todas as ocasiões</small><div class="list" id="results">'+directory()+'</div>';break
 case 'passport':{const seen=visited();html=head('Passaporte de Manaus')+'<h1>'+seen.size+' bairros explorados</h1><p>Avalie um lugar depois da visita para ganhar o selo do bairro. Cada bairro vale um selo.</p><div class="stamps">'+[...new Set(db.map(x=>x.area))].sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||a.localeCompare(b,'pt-BR')).map(area=>'<div class="stamp '+(seen.has(area)?'earned':'')+'"><span class="coin">'+ico(seen.has(area)?'rank':'pin')+'</span><b>'+esc(area)+'</b>'+(seen.has(area)?'Conquistado':'A descobrir')+'</div>').join('')+'</div>'+primary('Descobrir outro bairro','newArea');break}
 case 'quickMap':tab='explore';html=googleSpot(quickPlace,true)+quickInfo();break
 case 'quickLocal':case 'result':case 'detail':{let full=page==='detail';tab='explore'
-let personal=S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' de 5':S.prefs.includes(r.c)?'Uma das suas cozinhas favoritas':visited().has(r.area)?'Volte a '+esc(r.area):'Descubra '+esc(r.area)
-html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary('Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção',page==='quickLocal'?'quickAgain':'again','secondary')+b('Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>'+(page==='quickLocal'?quickInfo():'');break}
+let personal=r.id<0?'Minha seleção':S.reviews[current]?'Você avaliou com '+S.reviews[current].note+' de 5':S.prefs.includes(r.c)?'Uma das suas cozinhas favoritas':visited().has(r.area)?'Volte a '+esc(r.area):'Descubra '+esc(r.area)
+html=head(full?'Detalhes':'Que tal este lugar?',favorite)+poster(r)+'<div class="spot"><span class="kicker">'+personal+'</span><h1>'+esc(r.name.split(' | ')[0])+'</h1><p class="taste">'+flavor(r)[1]+'</p></div>'+b(ico('pin')+esc(r.address),'route','location')+primary(r.id<0?'Localizar no Maps':'Como chegar','route')+'<div class="duo">'+b('Convidar alguém','share')+b(S.fav[current]?'Salvo ♥':'Quero conhecer','wishlist')+'</div>'+(full&&current<0?b('Voltar','back','secondary'):full?row(S.reviews[current]?'Editar minha avaliação':'Já fui · avaliar visita','rate:'+current)+passport():b('Ver outra opção',page==='quickLocal'?'quickAgain':'again','secondary')+b(current<0?'Ver detalhes':'Detalhes e avaliação ›','details:'+current))+'<small class="center">Confira horários e preços antes de sair.</small>'+(page==='quickLocal'?quickInfo():'');break}
 case 'saved':case 'reviews':{let saved=page==='saved';if(saved)tab='saved';html=(saved?'<h1>Salvos</h1>'+seg(types,S.list,'list'):head('Minhas avaliações'))+'<input id="search" placeholder="Buscar restaurante" aria-label="Buscar restaurante" value="'+esc(query)+'">'+b((sort?saved?'Ordem alfabética':'Maior nota':'Mais recentes')+' ⌄','sort','left')+'<div class="list" id="results">'+list()+'</div><div class="grow"></div>'+(saved?primary(filtered().length?'Decide entre os salvos':'Explorar restaurantes','pickSaved'):'');break}
-case 'rate':html=head('Avaliar visita')+'<h2>'+r.name+'</h2><h1>Como foi sua visita?</h1><div class="row stars" id="stars">'+stars()+'</div><h2>O que influenciou sua nota?</h2><div class="wrap">'+factors.map((v,i)=>b(v,'tag:'+i,'pill '+(tags.includes(i)?'on':''))).join('')+'</div><label>Comentário (opcional)<textarea id="comment" maxlength="500" placeholder="Conte como foi sua experiência">'+esc(S.reviews[current]?.text||'')+'</textarea></label><small>A avaliação fica neste dispositivo.</small>'+primary('Salvar avaliação','submit')+b('Agora não','back');break
-case 'profile':html='<h1>Perfil</h1>'+accountBox()+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
+case 'rate':html=head('Avaliar visita')+'<h2>'+esc(r.name)+'</h2><h1>Como foi sua visita?</h1><div class="row stars" id="stars">'+stars()+'</div><h2>O que influenciou sua nota?</h2><div class="wrap">'+factors.map((v,i)=>b(v,'tag:'+i,'pill '+(tags.includes(i)?'on':''))).join('')+'</div><label>Comentário (opcional)<textarea id="comment" maxlength="500" placeholder="Conte como foi sua experiência">'+esc(S.reviews[current]?.text||'')+'</textarea></label><small>A avaliação fica neste dispositivo.</small>'+primary('Salvar avaliação','submit')+b('Agora não','back');break
+case 'profile':html='<h1>Perfil</h1>'+accountBox()+b('Compartilhar o Decide Aí','inviteApp','secondary')+passport()+b('<strong>'+esc(S.name)+'</strong> · Manaus ✎','edit','box left')+'<h2>Este mês</h2><div class="box row"><span><b class="score">'+counts()+'</b><br>Avaliações</span><span><b class="score">'+counts()*10+'</b><br>Pontos</span>'+b(ico('rank')+' Progresso','tab:rank')+'</div>'+row('Conquistas','go:awards')+'<div class="center score">🏅　📍　🧭</div>'+row('Minhas avaliações','go:reviews')+row('Preferências','go:prefs')+row('Privacidade','go:privacy');break
 case 'prefs':html=head('Preferências')+'<h1>Quais cozinhas você curte?</h1><p>Escolha quantas quiser. Você ainda vai receber sugestões de outros estilos.</p>'+grid(cuis,['🐟','🍕','🍣','🍲','🌮','🧆','🍛','🍜','🥧'],draft,'pref',3)+b('Limpar seleção','clear')+primary('Salvar preferências','commit');break
 case 'privacy':html=head('Privacidade')+'<h1>Você escolhe o que compartilhar</h1>'+['Personalizar sugestões'].map(t=>'<label class="row line"><span><b>'+t+'</b><br><small>'+'Dar prioridade aos locais com notas 4 ou 5.'+'</small></span><input type="checkbox" data-flag="2" '+(S.flags[2]?'checked':'')+'></label>').join('')+row('Gerenciar meus dados','data')+row('Privacidade desta versão','policy');break
-case 'rank':{tab='rank';html='<h1>Meu progresso</h1>'+seg(['Este mês','Geral'],period,'period')+'<div class="box"><span class="score">'+counts()*10+' pontos</span><p>'+counts()+' avaliações</p></div>'+row('Minhas avaliações','go:reviews')+row('Conquistas','go:awards')+primary('Como ganhar pontos','points');break}
+case 'rank':{tab='rank';html='<h1>Meu progresso</h1>'+weekly()+'<small>Selos semanais conquistados: '+(S.stamps||[]).length+'</small>'+seg(['Este mês','Geral'],period,'period')+'<div class="box"><span class="score">'+counts()*10+' pontos</span><p>'+counts()+' avaliações</p></div>'+row('Minhas avaliações','go:reviews')+row('Conquistas','go:awards')+primary('Como ganhar pontos','points');break}
 case 'awards':{const areas=new Set(Object.keys(S.reviews).map(id=>db[id].area)).size;html=head('Conquistas')+'<div class="box score">'+([1,5,25,41].filter(v=>v<=n).length+Number(areas>=3))+' de 5 medalhas</div>'+[['🏅 Estreia',1],['📍 Explorador',5],['🧭 Viajante',3],['⭐ Especialista',25],['👨‍🍳 Mestre gastronômico',41]].map(([name,target],i)=>{let value=i===2?areas:n;return '<div class="stack line"><b>'+name+'</b><progress style="width:100%;accent-color:#c92539" value="'+Math.min(target,value)+'" max="'+target+'"></progress><small>'+(value>=target?'Conquistada':value+' de '+target+(i===2?' bairros':' restaurantes avaliados'))+'</small></div>'}).join('');break}
 }
 app.innerHTML=html+'<div class="grow"></div><div class="badge">'+(session?'Manaus · perfil salvo neste navegador':'Dados apenas nesta sessão')+'</div>'+nav(tab);if(page==='result'||page==='detail')photos(r)}
 let draft=[]
 function stars(){return [1,2,3,4,5].map(i=>b(ico('rate',i<=note?'#c92539':'#937887',i<=note?'#e53243':'none'),'note:'+i,'',i+' de 5')).join('')+'<b>'+note+'/5</b>'}
 function toggle(arr,i){return arr.includes(i)?arr.filter(v=>v!==i):[...arr,i]}
-document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(page==='directory'){$('results').innerHTML=directory();return}$('results').innerHTML=list();let btn=app.querySelector('[data-a=pickSaved]');if(btn)btn.textContent=filtered().length?'Decide entre os salvos':'Explorar restaurantes'}})
+document.addEventListener('input',e=>{if(e.target.id==='ownName'){e.target.setCustomValidity('');return}if(e.target.id==='finder'){term=e.target.value;showAll=false;clearRemote();updateFind();return}if(e.target.id==='search'){query=e.target.value;if(page==='directory'){$('results').innerHTML=directory();return}$('results').innerHTML=list();let btn=app.querySelector('[data-a=pickSaved]');if(btn)btn.textContent=filtered().length?'Decide entre os salvos':'Explorar restaurantes'}})
 document.addEventListener('change',e=>{if(['area','kind'].includes(e.target.dataset.key)){S[e.target.dataset.key]=e.target.value;save();render();return}if(e.target.dataset.flag===undefined)return;let i=+e.target.dataset.flag;S.flags[i]=e.target.checked;save();})
 document.addEventListener('click',e=>{
 let btn=e.target.closest('button[data-a]');if(!btn)return
 let [a,x]=btn.dataset.a.split(':'),i=Number(x);modal.close()
+if(finderAction(a,i))return
 switch(a){
 case 'quick':return quickStart()
-case 'quickAgain':return quickStart(true)
+case 'quickAgain':return quickStart(true,true)
 case 'iosInstall':return show('<h2>Leve o Decide Aí com você</h2><p>1. Abra esta página no Safari e toque em <b>Compartilhar</b>.</p><p>2. Escolha <b>Adicionar à Tela de Início</b>. Se precisar, procure em Mais.</p><p>3. Se aparecer <b>Abrir como App da Web</b>, mantenha ativado. Toque em <b>Adicionar</b>.</p><small>Abra o ícone uma vez com internet para preparar o guia offline.</small>')
 case 'account':return accountDialog()
 case 'close':return
-case 'tab':period=sort=0;go(x,true);return
+case 'tab':if(x==='explore'&&home()){resetFind();homeY=0}period=sort=0;go(x,true);return
 case 'go':draft=[...S.prefs];sort=0;go(x);return
-case 'back':back();return
+case 'back':back();if(home())window.scrollTo(0,homeY);return
 case 'meal':case 'price':case 'dist':case 'list':S[a]=i;break
 case 'city':return go('directory')
 case 'reset':S.area=S.kind=query='';break
@@ -568,11 +919,11 @@ case 'pick':query='';return choose(matches())
 case 'again':return choose(pool,true)
 case 'pickSaved':return filtered().length?choose(filtered()):go('explore',true)
 case 'details':trail.push([page,current]);current=i;page='detail';query='';window.scrollTo(0,0);break
-case 'fav':return show('<h2>'+db[i].name+'</h2>'+b('♥ Favoritos','favorite:'+i,'pill')+b('Quero conhecer','wish:'+i,'pill')+(S.fav[i]?b('Remover dos salvos','remove:'+i):''))
+case 'fav':return show('<h2>'+esc(placeAt(i).name)+'</h2>'+b('♥ Favoritos','favorite:'+i,'pill')+b('Quero conhecer','wish:'+i,'pill')+(S.fav[i]?b('Remover dos salvos','remove:'+i):''))
 case 'favorite':case 'wish':S.fav[i]={type:a==='favorite'?1:2,time:Date.now()};msg(a==='favorite'?'♥ Adicionado aos favoritos':'Salvo em Quero conhecer');break
-case 'remove':undo=[i,S.fav[i]];delete S.fav[i];msg('Removido '+b('Desfazer','undo'));break
-case 'undo':if(undo)S.fav[undo[0]]=undo[1];undo=null;msg('Restaurado');break
-case 'route':return show('<h2>'+esc(item().name)+'</h2>'+esc(item().address)+link(route(item()),'Google Maps ↗')+link(waze(item()),'Waze ↗'))
+case 'remove':undo=[i,S.fav[i],S.mine?.[i]];delete S.fav[i];if(i<0){delete S.mine[i];selected=selected.filter(r=>r.id!==i);quickPool=quickPool.filter(r=>r.id!==i);round=round.filter(r=>r.id!==i);pool=pool.filter(r=>r.id!==i);if(current===i){current=0;go('saved',true)}};msg('Removido '+b('Desfazer','undo'));break
+case 'undo':if(undo){S.fav[undo[0]]=undo[1];if(undo[2])S.mine[undo[0]]=undo[2]}undo=null;msg('Restaurado');break
+case 'route':if(current<0)return show('<h2>'+esc(item().name)+'</h2>'+link(maps(item()),'Localizar no Google Maps ↗'));return show('<h2>'+esc(item().name)+'</h2>'+esc(item().address)+link(route(item()),'Google Maps ↗')+link(waze(item()),'Waze ↗'))
 case 'share':return invitation(item())
 case 'inviteApp':return invitation(null)
 case 'copyInvite':{const url=$('invite').value;const fallback=()=>{modal.showModal();$('invite').select();msg('Selecione e copie o link')};if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>msg('Link copiado!')).catch(fallback);else fallback();return}
@@ -598,13 +949,14 @@ case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
 save();render()})
 try{extendGuide(JSON.parse(localStorage.getItem(guideKey)))}catch{}
 const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
-if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
+if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{page='welcome';render()}
 </script>
 <script type="module">
 connectAccount().catch(()=>{})
 window.addEventListener('online',()=>connectAccount().catch(()=>{}))
 $('refreshApp').onclick=()=>location.reload()
-const resume=()=>{if(!document.hidden)dailySync()}
+const resume=()=>{if(!document.hidden){dayRefresh();dailySync()}}
+setInterval(()=>{if(!document.hidden)dayRefresh()},60000)
 window.addEventListener('online',()=>dailySync(true))
 window.addEventListener('pageshow',resume)
 document.addEventListener('visibilitychange',resume)
