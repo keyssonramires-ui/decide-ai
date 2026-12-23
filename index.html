@@ -1,6 +1,13 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8f5"><title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8f5"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Decide Aí">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Decide Aí • Onde comer em Manaus</title><meta name="description" content="Escolha sua ocasião e descubra um restaurante em Manaus. Guarde seus favoritos e chame alguém para ir com você.">
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
 *{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f1e9e8;color:#30112f;font:500 15px/1.45 system-ui,sans-serif}main{max-width:480px;margin:auto;background:#fff8f5;min-height:100dvh;box-shadow:0 0 65px #30112f12;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 23px max(18px,env(safe-area-inset-bottom));gap:21px}h1,h2,p{margin:0}h1{font-size:30px;line-height:1.14;letter-spacing:-1.2px;font-weight:800}h2{font-size:19px;letter-spacing:-.6px}small,.muted{font-size:13px;color:#775569}button,input,textarea,select{color:inherit;font:inherit;border:0;background:none;min-height:44px;border-radius:14px}button{cursor:pointer;font-weight:650;padding:6px;transition:transform .13s}button:active{transform:translateY(3px)}button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #a41d50}input,textarea,select{max-width:100%;min-width:0;background:white;border:1px solid #e6d8dc;padding:11px;width:100%}input[type=checkbox]{width:24px;accent-color:#c92539}textarea{height:108px}.row,header,nav,.seg,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{min-width:0}header{font-size:18px;font-weight:800}header button{font-size:14px}svg{width:23px;height:23px;vertical-align:middle;flex:none}.logo{justify-content:center;font-size:23px;font-weight:800;letter-spacing:-1.3px}.logo svg{width:37px;height:37px;filter:drop-shadow(0 3px 3px #77122026)}em,.on{color:#c92539;font-style:normal}.big{flex-direction:column;font-size:46px;letter-spacing:-3px}.big svg{width:142px;height:142px}.grow{flex:1}.center{text-align:center}.stack{display:grid;gap:13px}.primary{background:linear-gradient(#ed344a,#c92539 60%,#bb152f);box-shadow:inset 0 2px 2px #ffffff65,0 4px #99152a,0 8px 12px #aa172333;color:white;min-height:52px;width:100%;font-weight:800;font-size:17px;margin:4px 0}.primary:active{box-shadow:0 1px #99152a}.seg{background:#f4ecec;border-radius:15px;gap:0}.seg button,nav button{flex:1;font-size:13px;padding:4px}.on,.pill.on{background:#ffdfE1;color:#a81230;font-weight:800}.pill{border:1px solid #e5d4da;padding:9px 14px;border-radius:25px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.grid button{padding:0;font-size:13px}.tile{display:grid;place-items:center;aspect-ratio:1;max-width:82px;margin:0 auto 6px;border:1px solid #ebdadd;border-radius:50%;font-size:clamp(27px,9vw,42px)}.tile.on{border-color:#ff414c}.grid .on{background:none;color:#ba1830}.grid .on .tile{background:#ffdfE1}.line{border-bottom:1px solid #eddde0;padding:12px 0}.box{background:#ffe8e7;padding:18px;border-radius:21px}.wrap{display:flex;gap:8px;flex-wrap:wrap}nav{border-top:1px solid #efdcdf;padding-top:10px}nav .on{background:none;color:#c92539}nav small{display:block;color:inherit;font-size:11px}nav svg{width:25px;height:25px}.badge{color:#93536a;font-size:11px;text-align:center}.hero{height:clamp(125px,24vh,230px);display:grid;place-content:center;justify-items:center;gap:9px;background:radial-gradient(#fff,#ffdfE1);border-radius:26px}.hero svg{width:72px;height:72px;color:#c92539}.map{width:100%;height:clamp(175px,34vh,340px)}.left{text-align:left;flex:1}.score{font-size:27px;font-weight:800}.stars button{flex:1;padding:0}.stars svg{width:38px;height:46px}dialog{border:0;border-radius:24px;padding:25px;color:inherit;width:min(90%,395px);background:#fff8f5}dialog::backdrop{background:#30112f55}#toast{position:fixed;bottom:90px;background:#30112f;color:white;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:20px;z-index:5;width:max-content;max-width:94vw}#toast:empty{display:none}#toast button{color:pink}button strong{font-size:16px}.list{display:grid;gap:2px}.list .row{gap:6px}.choice{font-size:14px}a{color:#ad1534} @media(max-width:365px){main{padding:18px 14px;gap:16px}.seg button{font-size:12px}.logo{font-size:19px}}@media(prefers-reduced-motion:reduce){*{transition:none}}
 
 #hunt{inset:0;margin:auto;padding:0;width:min(100%,480px);height:100dvh;max-width:none;max-height:none;border-radius:0;background:linear-gradient(165deg,#fffaf7 10%,#ffebe8 63%,#fff9f7)}
@@ -37,7 +44,13 @@ button.primary:active{box-shadow:0 1px #99152a;transform:translateY(3px) scale(.
 @keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-main{min-height:100svh}input,select,textarea{font-size:16px}body{background:#fff8f5;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}nav{padding-bottom:12px}</style><style>
+main{min-height:100svh}input,select,textarea{font-size:16px}body{background:#fff8f5;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}nav{padding-bottom:12px}
+main{min-height:100vh;min-height:100dvh;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+input,select,textarea{font-size:16px}button,a{touch-action:manipulation}nav button{min-height:44px}
+.install{font-size:14px;color:#99243d;min-height:44px}
+@media(display-mode:standalone){.install{display:none}}
+@media(prefers-reduced-motion:no-preference){.logo.big{animation:entry .55s ease-out both}@keyframes entry{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}}
+</style><style>
 body{background:radial-gradient(ellipse at top,#fff3ec,#eadce4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}main{gap:16px}#hunt{font-family:inherit}
 .postcard{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(125deg,#431837,#250e2a);color:white;box-shadow:0 12px 23px -16px #340b32}
 .postcard svg.scene{display:block;width:100%;height:auto;max-height:31vh;min-height:145px}
@@ -201,6 +214,7 @@ function googleResults(){
 }
 function googleRefresh(){if(page==='google'&&$('gResults'))$('gResults').innerHTML=googleResults()}
 async function googleSearch(more=false){
+ if(offline())return msg('Sem conexão. Use o sorteio do guia local.')
  if(liveBusy||more&&!liveNext)return
  const url=new URL(placesEndpoint)
  if(more)url.searchParams.set('next',liveNext)
@@ -242,6 +256,8 @@ function googleSpot(p=liveRows[liveIndex],mixed=false){
 
 
 let quickBusy=false,quickLoaded=false,quickPlace,quickPool=[],quickSeen=new Set(),quickExtra=new Map()
+function offline(){return typeof navigator!=='undefined'&&navigator.onLine===false}
+function iosInstall(){return typeof navigator!=='undefined'&&!navigator.standalone&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?b('Como instalar no iPhone ou iPad','iosInstall','install'):''}
 function quickInfo(){return '<small class="center">'+quickPool.length+' opções · '+(quickPool.length>db.length?'Guia local e Google Maps':'Somente guia local · Google indisponível')+'</small>'}
 function quickMerge(rows){
  for(const p of rows)if(p.pid)quickExtra.set(p.pid,p)
@@ -253,7 +269,7 @@ function quickMerge(rows){
 async function quickStart(){
  if(quickBusy)return
  quickBusy=true
- if(!quickLoaded){
+ if(!quickLoaded&&!offline()){
   app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center" role="status">Buscando em Manaus…</h1><div class="grow"></div>'
   if(liveRows.length&&!liveArea&&!liveTerm)quickLoaded=true
   else try{
@@ -288,7 +304,7 @@ const r=item(),favorite=b(ico('saved','#c92539',S.fav[current]?'#c92539':'none')
 let html='',tab='profile'
 switch(page){
 case 'splash':app.innerHTML='<div class="grow"></div>'+logo(true)+'<div class="grow"></div>';return
-case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+'<div class="badge">Manaus · guia local e pesquisa no Google Maps</div>';return
+case 'welcome':app.innerHTML=logo()+'<div class="grow"></div>'+map+'<h1 class="center">Onde vamos<br>comer hoje?</h1><p class="center">Um toque e a gente escolhe em Manaus.</p><div class="grow"></div>'+primary('Decide aí por mim','quick')+b('Escolher filtros','tab:explore','secondary')+b('Compartilhar o Decide Aí','inviteApp','secondary')+iosInstall()+'<div class="badge">'+(offline()?'Sem conexão · 41 locais do guia':'Manaus · guia local e pesquisa no Google Maps')+'</div>';return
 case 'google':tab='explore';html=googlePane();break
 case 'googleSpot':tab='explore';html=googleSpot();break
 case 'explore':tab='explore';html='<header>'+logo()+b(ico('pin','#c92539')+' Manaus','city')+'</header>'+primary('Sortear entre todos','quick')+'<h2>Ou escolha a ocasião</h2>'+grid(meals,mealDraw,[S.meal],'meal',4)+'<h2>Onde e o que comer?</h2>'+filters()+'<small>'+matches().length+' opções para '+meals[S.meal].toLowerCase()+' · confirme horários e preços no Maps.</small><div class="grow"></div>'+b('Sortear com filtros do guia','pick','secondary')+b('Buscar mais restaurantes no Google Maps','launchGoogle','secondary')+b('Ver os 41 do guia','go:directory','pill')+b('Limpar filtros','reset')+passport()+b('Compartilhar o Decide Aí','inviteApp');break
@@ -318,6 +334,7 @@ let [a,x]=btn.dataset.a.split(':'),i=Number(x);modal.close()
 switch(a){
 case 'quick':return quickStart()
 case 'quickAgain':return quickDraw(true)
+case 'iosInstall':return show('<h2>Leve o Decide Aí com você</h2><p>1. Abra esta página no Safari e toque em <b>Compartilhar</b>.</p><p>2. Escolha <b>Adicionar à Tela de Início</b>. Se precisar, procure em Mais.</p><p>3. Se aparecer <b>Abrir como App da Web</b>, mantenha ativado. Toque em <b>Adicionar</b>.</p><small>Abra o ícone uma vez com internet para preparar o guia offline.</small>')
 case 'close':return
 case 'tab':period=sort=0;go(x,true);return
 case 'go':draft=[...S.prefs];sort=0;go(x);return
@@ -365,5 +382,16 @@ case 'erase':try{localStorage.removeItem(key)}catch{}location.reload();return
 save();render()})
 const invited=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lugar')
 if(invited!==null&&/^([0-9]|[1-9][0-9])$/.test(invited)&&db[Number(invited)]){current=Number(invited);page='detail';trail=[['explore',0]];render()}else{render();setTimeout(()=>{if(page==='splash')go('welcome',true)},850)}
+</script>
+<script type="module">
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>msg('Não foi possível preparar o acesso offline.'))
+}
+if(navigator.onLine){
+ const font=document.createElement('link')
+ font.rel='stylesheet'
+ font.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap'
+ document.head.appendChild(font)
+}
 </script></html>
 
